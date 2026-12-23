@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Website Just Became an MCP Server — Hands-on WebMCP · Maxim Salnikov</title>
+<meta name="description" content="WebMCP talk slides: tools, not clicks. Chrome flat shape today, Dec 2026 spec shape next.">
+<style>
+*{box-sizing:border-box}:root{--bg:#0b0f14;--panel:#131a22;--panel2:#18222d;--text:#f2f5f7;--muted:#9fb0bd;--accent:#22d3ee;--accent2:#a3e635;--warn:#fbbf24;--bad:#fb7185;--border:#263544}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{overflow:hidden}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:none;padding:5vh 6vw 8vh}
+.slide.active{display:flex}
+.slide-inner{margin:auto;width:min(1180px,100%);max-height:100%;overflow:auto;scrollbar-width:none}
+.slide-inner::-webkit-scrollbar{display:none}
+.kicker{letter-spacing:.22em;font-size:clamp(12px,1.4vw,16px);font-weight:700;color:var(--accent);margin-bottom:2.2vh}
+.kicker.demo{color:var(--bad)}
+h1.mega{font-size:clamp(44px,7.2vw,104px);line-height:.98;margin:0 0 3vh;letter-spacing:-.02em}
+h1.mega2{font-size:clamp(44px,6.5vw,92px);margin:0 0 2vh}
+h2{font-size:clamp(36px,5vw,68px);line-height:1.05;margin:0 0 3.5vh;letter-spacing:-.015em}
+h3{margin:0 0 1vh;font-size:clamp(19px,2vw,26px)}
+p{font-size:clamp(18px,2.1vw,27px);line-height:1.45;color:#dbe5ec}
+.lead{font-size:clamp(22px,2.8vw,36px);color:var(--muted);max-width:22em}
+.small-lead{max-width:none} .small{font-size:clamp(15px,1.6vw,20px)} .muted{color:var(--muted)}
+.accent{color:var(--accent)} .mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{color:var(--accent2);font-size:.92em}
+.meta{display:flex;gap:2em;flex-wrap:wrap;font-size:clamp(18px,2vw,24px);margin:4vh 0}
+.meta span{color:var(--muted)}
+.pillrow{display:flex;gap:.7em;flex-wrap:wrap;margin:2vh 0}
+.pill{border:1px solid var(--border);background:var(--panel);border-radius:999px;padding:.45em 1em;font-size:clamp(14px,1.5vw,19px)}
+.cards3,.cards2{display:grid;gap:1.2rem;margin:3vh 0}
+.cards3{grid-template-columns:repeat(3,1fr)} .cards2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:1.6rem}
+.card p{font-size:clamp(16px,1.7vw,22px);color:var(--muted);margin:0}
+.icon{font-size:40px;color:var(--accent);margin-bottom:1rem}
+.takeaway{font-size:clamp(22px,2.7vw,34px);margin-top:3.5vh}
+.huge-take{font-size:clamp(30px,4vw,52px)}
+.rows{display:grid;gap:1.1rem}
+.row{display:flex;gap:1.4rem;align-items:flex-start;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:1.4rem 1.6rem}
+.row p{margin:0;color:var(--muted);font-size:clamp(16px,1.8vw,23px)}
+.num{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--accent);font-size:24px;font-weight:800;border:1px solid var(--border)}
+.num.bad{color:var(--bad)}
+.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:1.2rem;align-items:stretch;margin:3vh 0}
+.compare:has(>.panel:nth-child(2)){grid-template-columns:1fr 1fr}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:1.7rem}
+.panel p{color:var(--muted);font-size:clamp(16px,1.8vw,23px)}
+.panel.glow{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 50px rgba(34,211,238,.12)}
+.panel.warn{border-color:var(--warn)} .panel.dim{opacity:.82}
+.arrowbig{align-self:center;font-size:44px;color:var(--accent)}
+.honesty{border-left:5px solid var(--warn);background:#1d1a10;padding:1.2rem 1.5rem;border-radius:0 14px 14px 0;font-size:clamp(17px,1.9vw,24px);line-height:1.5}
+.diagram{display:flex;gap:.9rem;align-items:stretch;margin:4vh 0;flex-wrap:wrap}
+.box{flex:1 1 160px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:1.5rem;display:flex;flex-direction:column;gap:.6rem;font-size:clamp(17px,1.9vw,24px)}
+.box span{color:var(--muted);font-size:.82em;line-height:1.4}
+.box.accentbox{border-color:var(--accent2)}
+.arr{align-self:center;font-size:34px;color:var(--accent)}
+.code{background:#0d141c;border:1px solid var(--border);border-radius:18px;padding:1.6rem 1.8rem;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(15px,1.85vw,24px);line-height:1.55;color:#e6edf3;margin:2vh 0}
+.code .k{color:#c792ea} .code .s{color:#a3e635} .code .f{color:#22d3ee} .code .p{color:#fbbf24} .code .c{color:#7d8fa0;font-style:italic} .code .n{color:#fb7185} .code .t{color:#22d3ee}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.colh{color:var(--accent)}
+.legend{display:flex;gap:1.4em;flex-wrap:wrap;color:var(--muted);font-size:clamp(14px,1.5vw,19px)}
+.legend b{color:var(--text)}
+.book{display:grid;grid-template-columns:320px 1fr;gap:3rem;align-items:center}
+.cover{aspect-ratio:3/4;background:linear-gradient(150deg,#164e63,#0b0f14 70%);border:1px solid var(--accent);border-radius:10px 22px 22px 10px;padding:2rem;display:flex;flex-direction:column;justify-content:space-between}
+.cover span{font-size:44px;font-weight:900;line-height:1.05} .cover small{color:var(--muted);font-size:17px;line-height:1.5}
+.biglink{font-size:clamp(26px,3.2vw,42px)} .biglink b{color:var(--accent)}
+.res{display:grid;gap:1rem}
+.res div{display:flex;justify-content:space-between;gap:2rem;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.4rem;font-size:clamp(16px,1.9vw,24px)}
+.res span{color:var(--muted);text-align:right}
+.check{list-style:none;padding:0;display:grid;gap:1rem;font-size:clamp(20px,2.4vw,31px)}
+.check li::before{content:"☐ ";color:var(--accent2)}
+.slidenum{position:absolute;right:2vw;bottom:3.2vh;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+#progress{position:fixed;left:0;top:0;height:5px;background:var(--accent);width:0;z-index:50;transition:width .25s}
+#counter{position:fixed;left:2vw;bottom:2.4vh;color:var(--muted);font-size:14px;z-index:50}
+#hint{position:fixed;right:2vw;bottom:2.4vh;color:#5c7182;font-size:13px;z-index:50}
+.zone{position:fixed;top:0;bottom:0;width:12%;z-index:40;cursor:pointer;background:transparent;border:0}
+#zone-prev{left:0} #zone-next{right:0}
+.zone:hover{background:linear-gradient(90deg,rgba(34,211,238,.07),transparent)}
+#zone-next:hover{background:linear-gradient(270deg,rgba(34,211,238,.07),transparent)}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#101820f2;border-top:2px solid var(--accent);padding:1.1rem 2rem 1.4rem;display:none}
+#notes.open{display:block}
+#notes h4{margin:0 0 .4rem;color:var(--accent);font-size:15px;letter-spacing:.15em}
+#notes p{margin:0;font-size:19px;color:var(--text)}
+body.overview{overflow:auto} body.overview #deck{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;padding:24px}
+body.overview .slide{position:relative;display:flex;inset:auto;height:260px;padding:18px;border:1px solid var(--border);border-radius:16px;background:var(--panel);cursor:pointer;overflow:hidden}
+body.overview .slide.active{outline:3px solid var(--accent)}
+body.overview .slide-inner{transform:scale(.62);transform-origin:top left;width:161%;margin:0;overflow:hidden;pointer-events:none}
+body.overview .zone,body.overview #hint{display:none}
+@media (max-width:800px){.cards3,.cards2,.cols2,.compare,.book{grid-template-columns:1fr}.arrowbig,.arr{transform:rotate(90deg);justify-self:center}.res div{flex-direction:column}.res span{text-align:left}#hint{display:none}}
+@media print{
+ @page{size:landscape;margin:10mm}
+ body{overflow:visible;background:#fff;color:#111}
+ #progress,#counter,#hint,.zone,#notes{display:none!important}
+ #deck{position:static}
+ .slide{position:relative!important;display:flex!important;inset:auto;min-height:92vh;page-break-after:always;border-bottom:1px solid #ccc;padding:6vh 4vw}
+ .card,.panel,.row,.box,.res div{background:#f4f6f8;border-color:#bbb} .code{background:#f4f6f8;color:#111}
+ p,.card p,.row p,.panel p,.lead,.box span,.res span{color:#333} .slidenum{color:#666}
+}
+</style></head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<main id="deck" aria-live="polite">
+<section class="slide" data-title="Title" data-notes="0:00–1:00 · Open cold. Promise: by the end, a plain page becomes agent-operable — live. No setup lecture yet." aria-label="Slide 1: Title"><div class="slide-inner"><div class="kicker">HANDS-ON WEBMCP</div><h1 class="mega">Your Website Just<br>Became an <span class="accent">MCP Server</span></h1><p class="lead">Tools, not clicks — exposing your page's real capabilities to AI agents, in the browser.</p><div class="meta"><strong>Maxim Salnikov</strong><span>Author, <em>Tools, Not Clicks</em></span></div><div class="pillrow"><span class="pill">40 min</span><span class="pill">Live demo</span><span class="pill">Chrome 156 baseline</span></div></div><div class="slidenum">1 / 27</div></section>
+<section class="slide" data-title="The agent is already on your site" data-notes="1:00–2:30 · Ask: who has watched an agent drive their site? Name the three hacks: scraping, selectors, screenshots." aria-label="Slide 2: The agent is already on your site"><div class="slide-inner"><div class="kicker">THE REALITY</div><h2>The agent is already<br>on your site</h2><div class="cards3"><div class="card"><div class="icon">⌗</div><h3>Scraping</h3><p>Reading your DOM like it's an API contract. It isn't one.</p></div><div class="card"><div class="icon">◎</div><h3>Selectors</h3><p><code>.btn-primary:nth-child(3)</code> — one redesign away from broken.</p></div><div class="card"><div class="icon">▣</div><h3>Screenshots</h3><p>Pixels in, guesses out. Expensive, slow, ambiguous.</p></div></div><p class="takeaway">Agents will operate your site. The only question: <b>on your terms, or theirs?</b></p></div><div class="slidenum">2 / 27</div></section>
+<section class="slide" data-title="Why DOM reverse-engineering breaks" data-notes="2:30–4:00 · Three failure modes. Stress unsafe: agent can&#x27;t tell &#x27;delete&#x27; from &#x27;save draft&#x27; by styling." aria-label="Slide 3: Why DOM reverse-engineering breaks"><div class="slide-inner"><div class="kicker">THE PROBLEM</div><h2>Why DOM reverse-engineering breaks</h2><div class="rows"><div class="row"><span class="num bad">1</span><div><h3>Brittle</h3><p>Class names, layout, A/B tests — every visual change is a breaking API change nobody announced.</p></div></div><div class="row"><span class="num bad">2</span><div><h3>Ambiguous</h3><p>Is that button <em>checkout</em>, <em>save for later</em>, or a trap for bots? The DOM doesn't say.</p></div></div><div class="row"><span class="num bad">3</span><div><h3>Unsafe</h3><p>No declared boundary between reading and destroying. Consent becomes guesswork.</p></div></div></div></div><div class="slidenum">3 / 27</div></section>
+<section class="slide" data-title="Structured discovery beats guessing" data-notes="4:00–5:00 · Pivot slide. Land the phrase &#x27;tools, not clicks&#x27; — it returns all talk." aria-label="Slide 4: Structured discovery beats guessing"><div class="slide-inner"><div class="kicker">THE SHIFT</div><h2>Structured discovery<br>beats guessing</h2><div class="compare"><div class="panel dim"><h3>✕ Clicks</h3><p>Agent infers intent from pixels &amp; markup</p><p class="mono">find → guess → click → hope → re-read</p></div><div class="arrowbig">→</div><div class="panel glow"><h3>✓ Tools</h3><p>Page declares intent, inputs &amp; results</p><p class="mono">discover → select → invoke → trust</p></div></div><p class="takeaway">Stop making agents reverse-engineer your UI. <b>Publish the contract.</b></p></div><div class="slidenum">4 / 27</div></section>
+<section class="slide" data-title="What WebMCP is" data-notes="5:00–7:00 · Define plainly, then honesty box: origin trial, draft spec, Chrome 156 tested baseline. Do not oversell stability." aria-label="Slide 5: What WebMCP is"><div class="slide-inner"><div class="kicker">WEBMCP IN ONE SLIDE</div><h2>What WebMCP is</h2><div class="cards3"><div class="card"><h3>MCP-inspired</h3><p>The tool model you know from MCP — name, description, schema, result.</p></div><div class="card"><h3>In-browser</h3><p>Tools live in the page, run in the page, with the page's state.</p></div><div class="card"><h3>No server</h3><p>Page-hosted. No extra backend to deploy, auth, or keep in sync.</p></div></div><div class="honesty"><b>Status, honestly:</b> origin trial in Chrome · spec still a draft · runnable today in the Chrome flat shape · tested baseline for this talk: <b>Chrome 156</b>.</div></div><div class="slidenum">5 / 27</div></section>
+<section class="slide" data-title="Exposure model" data-notes="7:00–8:30 · Reassure: secure context, user&#x27;s own session, user watches. Agent acts as the user, visibly." aria-label="Slide 6: Exposure model"><div class="slide-inner"><div class="kicker">EXPOSURE MODEL</div><h2>Your session. Your screen.<br>Your call.</h2><div class="diagram"><div class="box">🔒<b>Secure context</b><span>HTTPS page only</span></div><div class="arr">→</div><div class="box">👤<b>User session</b><span>Same auth as the human</span></div><div class="arr">→</div><div class="box">👁<b>User watches</b><span>Actions happen in the open</span></div></div><p class="takeaway">The agent doesn't get a back door. It gets <b>a declared front door</b> — and you hold the keys.</p></div><div class="slidenum">6 / 27</div></section>
+<section class="slide" data-title="Anatomy of a tool" data-notes="8:30–10:30 · Walk the object top to bottom. This exact flat shape is what runs today — say so explicitly." aria-label="Slide 7: Anatomy of a tool"><div class="slide-inner"><div class="kicker">ANATOMY · CHROME FLAT SHAPE — RUNNABLE TODAY</div><h2>Anatomy of a tool</h2><pre class="code"><code><span class="p">document</span>.<span class="p">modelContext</span>.<span class="f">registerTool</span>({
+  <span class="p">name</span>: <span class="s">"search_menu"</span>,
+  <span class="p">title</span>: <span class="s">"Search the menu"</span>,
+  <span class="p">description</span>: <span class="s">"Search Northbeam Coffee menu items by name or tag."</span>,
+  <span class="p">inputSchema</span>: { <span class="p">type</span>: <span class="s">"object"</span>, <span class="p">properties</span>: { <span class="c">/* … */</span> } },
+  <span class="p">execute</span>: <span class="k">async</span> (input) =&gt; { <span class="c">/* run it, return result */</span> },
+  <span class="p">annotations</span>: { <span class="p">readOnlyHint</span>: <span class="k">true</span> }
+}, { <span class="p">signal</span> });  <span class="c">// AbortSignal = lifecycle</span></code></pre><div class="legend"><span><b>name</b> stable id</span><span><b>description</b> routing</span><span><b>inputSchema</b> contract</span><span><b>execute</b> your code</span><span><b>annotations</b> safety hints</span></div></div><div class="slidenum">7 / 27</div></section>
+<section class="slide" data-title="Imperative vs declarative" data-notes="10:30–12:00 · Imperative = JS registration. Declarative = annotate a form you already have. Same discovery surface." aria-label="Slide 8: Imperative vs declarative"><div class="slide-inner"><div class="kicker">TWO WAYS IN</div><h2>Imperative vs declarative</h2><div class="cols2"><div><h3 class="colh">Imperative — JavaScript</h3><pre class="code"><code><span class="p">document</span>.<span class="p">modelContext</span>
+  .<span class="f">registerTool</span>({ <span class="c">/* … */</span> },
+    { <span class="p">signal</span> });</code></pre><p class="small">Full control: dynamic tools, rich logic, any state.</p></div><div><h3 class="colh">Declarative — HTML form</h3><pre class="code"><code><span class="t">&lt;form</span> <span class="p">toolname</span>=<span class="s">"checkout"</span>
+  <span class="p">tooldescription</span>=<span class="s">"Place the order
+    for items in the cart"</span><span class="t">&gt;</span>
+  <span class="c">&lt;!-- your existing fields --&gt;</span>
+<span class="t">&lt;/form&gt;</span></code></pre><p class="small">Annotate a form you already ship. The browser exposes it as a tool.</p></div></div></div><div class="slidenum">8 / 27</div></section>
+<section class="slide" data-title="Discovery to invocation" data-notes="12:00–13:00 · Trace one round-trip slowly. This is the mental model for the demo." aria-label="Slide 9: Discovery to invocation"><div class="slide-inner"><div class="kicker">THE ROUND-TRIP</div><h2>Discovery → selection → invocation</h2><div class="diagram vertical-ish"><div class="box"><b>1 · Discover</b><span>Agent lists tools the page registered</span></div><div class="arr">→</div><div class="box"><b>2 · Select</b><span>Description + schema match the goal</span></div><div class="arr">→</div><div class="box"><b>3 · Invoke</b><span>Your <code>execute</code> runs in-page</span></div><div class="arr">→</div><div class="box accentbox"><b>4 · Result</b><span>Structured state back to agent</span></div></div><p class="takeaway">No pixels. No selectors. <b>A contract, end to end.</b></p></div><div class="slidenum">9 / 27</div></section>
+<section class="slide" data-title="Demo cue" data-notes="13:00–14:00 · Switch to demo/. Northbeam Coffee: plain page first, then agent-operable. Set expectation: three imperative tools + one declarative form." aria-label="Slide 10: Demo cue"><div class="slide-inner"><div class="kicker demo">● LIVE DEMO</div><h1 class="mega2">Northbeam Coffee</h1><p class="lead">A plain coffee-shop page → an agent-operable one.</p><div class="pillrow"><span class="pill mono">search_menu</span><span class="pill mono">add_to_order</span><span class="pill mono">cancel_order</span><span class="pill mono">checkout ⟨form⟩</span></div><p class="small muted">demo/ — follow along; everything shown runs in Chrome 156.</p></div><div class="slidenum">10 / 27</div></section>
+<section class="slide" data-title="Demo: register a tool live" data-notes="14:00–17:00 · Type/paste registerTool for add_to_order. Narrate name/description/execute. Refresh, show it registered." aria-label="Slide 11: Demo: register a tool live"><div class="slide-inner"><div class="kicker demo">● DEMO · REGISTER LIVE</div><h2>Register an imperative tool</h2><pre class="code"><code><span class="k">const</span> controller = <span class="k">new</span> <span class="f">AbortController</span>();
+
+<span class="p">document</span>.<span class="p">modelContext</span>.<span class="f">registerTool</span>({
+  <span class="p">name</span>: <span class="s">"add_to_order"</span>,
+  <span class="p">title</span>: <span class="s">"Add item to order"</span>,
+  <span class="p">description</span>: <span class="s">"Add a menu item to the current order by id."</span>,
+  <span class="p">inputSchema</span>: {
+    <span class="p">type</span>: <span class="s">"object"</span>,
+    <span class="p">properties</span>: {
+      <span class="p">itemId</span>: { <span class="p">type</span>: <span class="s">"string"</span> },
+      <span class="p">qty</span>:    { <span class="p">type</span>: <span class="s">"number"</span> }
+    },
+    <span class="p">required</span>: [<span class="s">"itemId"</span>]
+  },
+  <span class="p">execute</span>: <span class="k">async</span> ({ itemId, qty = <span class="n">1</span> }) =&gt;
+    <span class="f">addToOrder</span>(itemId, qty)   <span class="c">// same code the button calls</span>
+}, { <span class="p">signal</span>: controller.<span class="p">signal</span> });</code></pre></div><div class="slidenum">11 / 27</div></section>
+<section class="slide" data-title="Demo: schema + validation" data-notes="17:00–19:00 · Key line: loose schema, strict code. Schema guides the model; your callback enforces reality. Return errors as results, don&#x27;t throw blindly." aria-label="Slide 12: Demo: schema + validation"><div class="slide-inner"><div class="kicker demo">● DEMO · SCHEMA + VALIDATION</div><h2>Loose schema.<br><span class="accent">Strict code.</span></h2><div class="cols2"><div><h3 class="colh">Schema guides</h3><p class="small">Types, enums, required fields — enough for the model to call correctly <em>most</em> of the time.</p></div><div><h3 class="colh">Callback enforces</h3><pre class="code"><code><span class="p">execute</span>: <span class="k">async</span> ({ itemId, qty }) =&gt; {
+  <span class="k">if</span> (!<span class="f">menu</span>.<span class="f">has</span>(itemId))
+    <span class="k">return</span> { <span class="p">error</span>: <span class="s">`Unknown item: ${itemId}`</span> };
+  <span class="k">const</span> n = <span class="f">clampQty</span>(qty); <span class="c">// never trust raw input</span>
+  <span class="k">return</span> <span class="f">addToOrder</span>(itemId, n);
+}</code></pre></div></div><p class="takeaway">The schema is a hint to a model. <b>Validation is your job.</b></p></div><div class="slidenum">12 / 27</div></section>
+<section class="slide" data-title="Demo: lifecycle" data-notes="19:00–20:30 · Abort the controller, tool disappears. Tie to SPA mount/teardown — register on mount, abort on unmount." aria-label="Slide 13: Demo: lifecycle"><div class="slide-inner"><div class="kicker demo">● DEMO · LIFECYCLE</div><h2>Mount. Teardown.<br>AbortSignal.</h2><pre class="code"><code><span class="c">// component mounts</span>
+<span class="k">const</span> controller = <span class="k">new</span> <span class="f">AbortController</span>();
+<span class="p">document</span>.<span class="p">modelContext</span>.<span class="f">registerTool</span>(
+  tool, { <span class="p">signal</span>: controller.<span class="p">signal</span> });
+
+<span class="c">// component unmounts / route changes</span>
+controller.<span class="f">abort</span>();   <span class="c">// tool is unregistered</span></code></pre><p class="takeaway">Tools follow UI lifetime. <b>No stale tools pointing at dead state.</b></p></div><div class="slidenum">13 / 27</div></section>
+<section class="slide" data-title="Demo: inspect + trigger" data-notes="20:30–23:00 · Open Model Context Tool Inspector / built-in panel, list tools, trigger add_to_order, watch UI + result agree." aria-label="Slide 14: Demo: inspect + trigger"><div class="slide-inner"><div class="kicker demo">● DEMO · INSPECT &amp; TRIGGER</div><h2>See what the agent sees</h2><div class="rows"><div class="row"><span class="num">1</span><div><h3>Inspect</h3><p>Model Context Tool Inspector / built-in panel — list every registered tool.</p></div></div><div class="row"><span class="num">2</span><div><h3>Trigger</h3><p>Invoke <code>add_to_order</code> with real input. Watch the cart update.</p></div></div><div class="row"><span class="num">3</span><div><h3>Verify</h3><p>Result returned to the agent matches the UI the human sees.</p></div></div></div><p class="takeaway">If you can't inspect it, <b>you can't debug the agent's view of you.</b></p></div><div class="slidenum">14 / 27</div></section>
+<section class="slide" data-title="Descriptions are routing" data-notes="23:00–25:00 · Bad description = misrouting + hallucinated params. Read both aloud; difference is obvious." aria-label="Slide 15: Descriptions are routing"><div class="slide-inner"><div class="kicker">AUTHORING</div><h2>Descriptions are routing</h2><div class="compare"><div class="panel dim"><h3>✕ Vague</h3><p class="mono">"Handles orders."</p><p>Which orders? Add, cancel, refund? The model guesses — and invents parameters.</p></div><div class="panel glow"><h3>✓ Routing-grade</h3><p class="mono">"Add a menu item to the current order by id. Use search_menu first to find ids."</p><p>Action, object, prerequisite. Misrouting drops.</p></div></div><p class="takeaway">Write descriptions like <b>API docs for a reader who cannot ask follow-ups.</b></p></div><div class="slidenum">15 / 27</div></section>
+<section class="slide" data-title="Schema design" data-notes="25:00–26:30 · Enums over free text, raw user values (don&#x27;t make model convert), minimal required." aria-label="Slide 16: Schema design"><div class="slide-inner"><div class="kicker">AUTHORING</div><h2>Schema design that helps the model</h2><div class="cards3"><div class="card"><h3>Enums, not essays</h3><p><code>size: "S" | "M" | "L"</code> beats free-text the model must spell perfectly.</p></div><div class="card"><h3>Raw user values</h3><p>Accept what the user said; normalize in code. Don't make the model do your conversions.</p></div><div class="card"><h3>Minimal required</h3><p>Require only what you truly need. Defaults live in your callback.</p></div></div></div><div class="slidenum">16 / 27</div></section>
+<section class="slide" data-title="Return results after UI updates" data-notes="26:30–28:00 · Update UI first, then return state agent can trust: ids, totals, what&#x27;s next. Not &#x27;OK&#x27;." aria-label="Slide 17: Return results after UI updates"><div class="slide-inner"><div class="kicker">AUTHORING</div><h2>Return state the agent can trust</h2><pre class="code"><code><span class="p">execute</span>: <span class="k">async</span> (input) =&gt; {
+  <span class="k">const</span> order = <span class="f">addToOrder</span>(input);  <span class="c">// 1. update UI first</span>
+  <span class="f">renderCart</span>(order);                 <span class="c">// 2. human sees it</span>
+  <span class="k">return</span> {                          <span class="c">// 3. agent can trust it</span>
+    <span class="p">orderId</span>: order.<span class="p">id</span>,
+    <span class="p">items</span>: order.<span class="p">items</span>,
+    <span class="p">total</span>: order.<span class="p">total</span>
+  };
+}</code></pre><p class="takeaway"><code>"OK"</code> is not a result. <b>Ids, totals, next state — that's a result.</b></p></div><div class="slidenum">17 / 27</div></section>
+<section class="slide" data-title="Pitfalls" data-notes="28:00–29:30 · Four pitfalls, one line each. Duplicate names and stale registrations bite first in SPAs." aria-label="Slide 18: Pitfalls"><div class="slide-inner"><div class="kicker">PITFALLS</div><h2>Four ways this bites</h2><div class="cards2"><div class="card"><h3>Duplicate names</h3><p>Registering the same <code>name</code> twice — guard or abort the old one first.</p></div><div class="card"><h3>Circular schemas</h3><p>Self-referencing <code>inputSchema</code> objects break serialization. Keep schemas plain data.</p></div><div class="card"><h3>Stale registrations</h3><p>Tool outlives its component. AbortSignal on teardown, every time.</p></div><div class="card"><h3>No description</h3><p>Undescribed tools don't get selected — or get selected wrongly.</p></div></div></div><div class="slidenum">18 / 27</div></section>
+<section class="slide" data-title="Annotations &amp; consent" data-notes="29:30–30:00 · readOnlyHint for safe tools; destructive = human yes. cancel_order is the example." aria-label="Slide 19: Annotations &amp; consent"><div class="slide-inner"><div class="kicker">SAFETY</div><h2>Annotations &amp; consent</h2><div class="compare"><div class="panel glow"><h3>Read-only</h3><p class="mono">annotations: { readOnlyHint: true }</p><p><code>search_menu</code> — safe to call freely.</p></div><div class="panel warn"><h3>Destructive</h3><p class="mono">cancel_order · checkout</p><p>Irreversible or money-moving actions need a <b>human yes</b> before they run.</p></div></div><p class="takeaway">Hints help the agent behave. <b>Consent gates make it safe.</b></p></div><div class="slidenum">19 / 27</div></section>
+<section class="slide" data-title="Where it&#x27;s going" data-notes="30:00–32:00 · CRITICAL honesty: spec shape is Dec 2026 draft direction, NOT in verified Chrome build. Chrome flat shape is today&#x27;s runnable. Dual-shape helper bridges." aria-label="Slide 20: Where it&#x27;s going"><div class="slide-inner"><div class="kicker">WHERE IT'S GOING</div><h2>Two shapes. One honest label each.</h2><div class="compare"><div class="panel glow"><h3>Today — Chrome flat shape ✓ runnable</h3><p class="mono">document.modelContext<br>.registerTool({…}, {signal})</p><p>Origin trial · Chrome 156 tested baseline.</p></div><div class="panel dim"><h3>Dec 2026 spec shape — direction, not verified in Chrome</h3><p class="mono">window.toolManager<br>naturalLanguageProperties<br>tool.execute()</p><p>Where it's going. <b>Not in the verified Chrome build</b> used here.</p></div></div><p class="takeaway">Ship the flat shape. <b>Isolate it behind a dual-shape helper</b> so the spec shape is a swap, not a rewrite.</p></div><div class="slidenum">20 / 27</div></section>
+<section class="slide" data-title="Accelerate: the skill" data-notes="32:00–33:30 · Skill packages scanner, template, references. Agent does the grunt work; you review." aria-label="Slide 21: Accelerate: the skill"><div class="slide-inner"><div class="kicker">ACCELERATE</div><h2>Let your agent write the tools</h2><p class="lead small-lead">WebMCP agent skill — <span class="mono">github.com/webmaxru/web-ai-agent-skills</span> · <span class="mono">skills/webmcp</span></p><div class="cards3"><div class="card"><h3>Scanner</h3><p class="mono small">scripts/find-webmcp-targets.mjs</p><p>Finds tool-worthy actions in your codebase.</p></div><div class="card"><h3>Template</h3><p class="mono small">assets/model-context-registry.template.ts</p><p>Registry scaffolding, ready to adapt.</p></div><div class="card"><h3>References</h3><p class="mono small">references/</p><p>Patterns, pitfalls, shape guidance.</p></div></div></div><div class="slidenum">21 / 27</div></section>
+<section class="slide" data-title="Install the skill" data-notes="33:30–34:30 · Two install paths, read exactly. Plugin marketplace name: web-ai-skills." aria-label="Slide 22: Install the skill"><div class="slide-inner"><div class="kicker">INSTALL</div><h2>Install the skill</h2><pre class="code"><code><span class="c"># APM</span>
+apm install webmaxru/web-ai-agent-skills/skills/webmcp
+
+<span class="c"># skills CLI</span>
+npx skills add webmaxru/web-ai-agent-skills --skill webmcp</code></pre><p class="takeaway">Also available via the <b class="mono">web-ai-skills</b> plugin marketplace.</p></div><div class="slidenum">22 / 27</div></section>
+<section class="slide" data-title="First tool in minutes" data-notes="34:30–36:00 · Workflow loop: scan, template, adapt, validate in inspector. Start read-only." aria-label="Slide 23: First tool in minutes"><div class="slide-inner"><div class="kicker">WORKFLOW</div><h2>First tool in minutes</h2><div class="diagram"><div class="box"><b>1 · Scan</b><span>find-webmcp-targets</span></div><div class="arr">→</div><div class="box"><b>2 · Template</b><span>registry scaffold</span></div><div class="arr">→</div><div class="box"><b>3 · Adapt</b><span>your action, your schema</span></div><div class="arr">→</div><div class="box accentbox"><b>4 · Validate</b><span>inspector round-trip</span></div></div><p class="takeaway">Start with one <b>read-only</b> tool. Earn trust, then add writes.</p></div><div class="slidenum">23 / 27</div></section>
+<section class="slide" data-title="What&#x27;s next" data-notes="36:00–37:30 · Signals, no predictions with dates invented: Chrome milestones, W3C Agentic Web WG charter, origin trial progress." aria-label="Slide 24: What&#x27;s next"><div class="slide-inner"><div class="kicker">WHAT'S NEXT</div><h2>Signals to watch</h2><div class="rows"><div class="row"><span class="num">◐</span><div><h3>Chrome milestones</h3><p>Origin trial → stable path for the flat shape, and when the spec shape lands in a build.</p></div></div><div class="row"><span class="num">◐</span><div><h3>W3C Agentic Web WG</h3><p>Charter and standardization — where <code>window.toolManager</code> shape gets decided in the open.</p></div></div><div class="row"><span class="num">◐</span><div><h3>Origin trial</h3><p>Real-site feedback shaping the API before it freezes.</p></div></div></div><p class="small muted">Draft today means: build behind a helper, expect change, keep tools small.</p></div><div class="slidenum">24 / 27</div></section>
+<section class="slide" data-title="Book" data-notes="37:30–38:30 · Book details exact: v3.2.1 Third edition Dec 2026, free at webmcp.salnikov.no, demos repo." aria-label="Slide 25: Book"><div class="slide-inner"><div class="kicker">THE BOOK</div><div class="book"><div class="cover"><span>TOOLS,<br>NOT CLICKS</span><small>Building Agent-Ready Websites<br>with WebMCP</small></div><div><h2>Tools, Not Clicks</h2><p class="lead">Building Agent-Ready Websites with WebMCP</p><div class="pillrow"><span class="pill">v3.2.1</span><span class="pill">Third edition</span><span class="pill">December 2026</span></div><p class="biglink">Free at <b>webmcp.salnikov.no</b></p><p class="small muted">With a demos repo — every pattern in this talk, runnable.</p></div></div></div><div class="slidenum">25 / 27</div></section>
+<section class="slide" data-title="Resources" data-notes="38:30–39:00 · Point at links; slides + demo repo carry exact URLs. Don&#x27;t read them all." aria-label="Slide 26: Resources"><div class="slide-inner"><div class="kicker">RESOURCES</div><h2>Take these with you</h2><div class="res"><div><b>Book (free)</b><span>webmcp.salnikov.no</span></div><div><b>Agent skill</b><span>github.com/webmaxru/web-ai-agent-skills — skills/webmcp</span></div><div><b>Install</b><span class="mono">apm install webmaxru/web-ai-agent-skills/skills/webmcp</span></div><div><b>Spec &amp; Chrome docs</b><span>WebMCP draft spec · Chrome origin-trial documentation</span></div><div><b>This talk</b><span>Slides + Northbeam Coffee demo repo</span></div></div></div><div class="slidenum">26 / 27</div></section>
+<section class="slide" data-title="Q&amp;A checklist" data-notes="39:00–40:00+ · Close with checklist, invite Q&amp;A overflow. Last line: tools, not clicks." aria-label="Slide 27: Q&amp;A checklist"><div class="slide-inner"><div class="kicker">Q&amp;A</div><h2>Try it this week</h2><ul class="check"><li>Pick one read-only action on your site</li><li>Register it with the Chrome flat shape</li><li>Write a routing-grade description</li><li>Validate the round-trip in the inspector</li><li>Add consent before any destructive tool</li></ul><p class="takeaway huge-take">Tools, not clicks. <b>Questions?</b></p></div><div class="slidenum">27 / 27</div></section>
+</main>
+<button class="zone" id="zone-prev" aria-label="Previous slide"></button>
+<button class="zone" id="zone-next" aria-label="Next slide"></button>
+<div id="counter"></div>
+<div id="hint">← → / Space · N notes · O overview</div>
+<aside id="notes" aria-label="Speaker notes"><h4>SPEAKER NOTES</h4><p id="notes-text"></p></aside>
+<script>
+(function () {
+  "use strict";
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var counter = document.getElementById("counter");
+  var progress = document.getElementById("progress");
+  var notes = document.getElementById("notes");
+  var notesText = document.getElementById("notes-text");
+  var current = 0;
+  function fromHash() {
+    var n = parseInt((location.hash || "").replace("#", ""), 10);
+    return isNaN(n) ? 0 : Math.min(Math.max(n - 1, 0), slides.length - 1);
+  }
+  function show(i, push) {
+    current = Math.min(Math.max(i, 0), slides.length - 1);
+    slides.forEach(function (s, j) { s.classList.toggle("active", j === current); });
+    counter.textContent = (current + 1) + " / " + slides.length + " — " + slides[current].dataset.title;
+    progress.style.width = ((current + 1) / slides.length * 100) + "%";
+    notesText.textContent = slides[current].dataset.notes;
+    document.title = (current + 1) + ". " + slides[current].dataset.title + " — WebMCP talk";
+    if (push !== false) history.replaceState(null, "", "#" + (current + 1));
+  }
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+  function toggleOverview(force) {
+    var on = typeof force === "boolean" ? force : !document.body.classList.contains("overview");
+    document.body.classList.toggle("overview", on);
+    if (on) slides[current].scrollIntoView({ block: "center" });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === "ArrowRight" || k === " " || k === "PageDown") { e.preventDefault(); if (!document.body.classList.contains("overview")) next(); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); prev(); }
+    else if (k === "Home") show(0);
+    else if (k === "End") show(slides.length - 1);
+    else if (k === "n" || k === "N") notes.classList.toggle("open");
+    else if (k === "o" || k === "O") toggleOverview();
+    else if (k === "Escape") toggleOverview(false);
+  });
+  document.getElementById("zone-next").addEventListener("click", next);
+  document.getElementById("zone-prev").addEventListener("click", prev);
+  slides.forEach(function (s, j) {
+    s.addEventListener("click", function () {
+      if (document.body.classList.contains("overview")) { toggleOverview(false); show(j); }
+    });
+  });
+  var touchX = null;
+  document.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 60) { if (dx < 0) next(); else prev(); }
+    touchX = null;
+  }, { passive: true });
+  window.addEventListener("hashchange", function () { show(fromHash(), false); });
+  show(fromHash(), false);
+})();
+</script>
+</body></html>

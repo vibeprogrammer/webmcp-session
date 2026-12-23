@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northbeam Coffee — WebMCP demo</title>
+<meta name="description" content="A plain coffee order page that also exposes WebMCP tools: search_menu, add_to_order, cancel_order, and a declarative checkout form.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">☕</span>
+    <div>
+      <h1>Northbeam Coffee</h1>
+      <p class="tagline">A plain order page — until the agent shows up.</p>
+    </div>
+  </div>
+  <div class="topbar-controls">
+    <span id="modeBadge" class="mode-badge" role="status">Detecting WebMCP…</span>
+    <button id="lifecycleToggle" class="toggle-btn" type="button" aria-pressed="true">
+      <span class="toggle-dot" aria-hidden="true"></span>
+      <span id="lifecycleLabel">Tools registered</span>
+    </button>
+  </div>
+</header>
+
+<p id="mockBanner" class="mock-banner" hidden>
+  WebMCP not detected — mock registry, tools still callable from Simulate panel.
+  Everything below works exactly as it would for an agent; only the browser
+  mediation layer is missing.
+</p>
+
+<main class="layout">
+
+  <!-- ============ The plain page (what a human sees) ============ -->
+  <section class="shop" aria-label="Menu and checkout">
+    <h2>Menu</h2>
+    <div id="menuGrid" class="menu-grid"><!-- rendered by app.js --></div>
+
+    <section class="card checkout-card" aria-label="Checkout">
+      <h2>Checkout <span class="chip chip-declarative">declarative tool</span></h2>
+      <p class="hint">
+        This ordinary form carries <code>toolname="checkout"</code> and
+        <code>tooldescription</code> — with WebMCP present, the browser exposes
+        it to agents as a tool whose schema comes from the fields below.
+        No JavaScript registration needed.
+      </p>
+
+      <!-- Declarative WebMCP tool: the form IS the tool definition. -->
+      <form id="checkoutForm"
+            toolname="checkout"
+            tooldescription="Place the current Northbeam Coffee order for pickup. Requires a non-empty cart. Returns an order confirmation with the order number, total, and pickup details.">
+        <label>
+          Your name
+          <input name="customerName" type="text" required autocomplete="name"
+                 placeholder="e.g. Maxim"
+                 toolparamdescription="Name the order is placed under; called out at pickup.">
+        </label>
+        <label>
+          Pickup
+          <select name="pickup"
+                  toolparamdescription="When the customer will pick up: asap, in 15 minutes, or in 30 minutes.">
+            <option value="asap">As soon as possible</option>
+            <option value="15min">In 15 minutes</option>
+            <option value="30min">In 30 minutes</option>
+          </select>
+        </label>
+        <label>
+          Notes <span class="optional">(optional)</span>
+          <input name="notes" type="text" placeholder="e.g. oat milk, extra hot"
+                 toolparamdescription="Free-text preparation notes, e.g. milk choice or temperature.">
+        </label>
+        <button class="primary-btn" type="submit">Place order</button>
+      </form>
+      <p id="checkoutMessage" class="checkout-message" role="status" aria-live="polite"></p>
+    </section>
+  </section>
+
+  <!-- ============ Cart / order state ============ -->
+  <aside class="card cart-card" aria-label="Your order">
+    <h2>Your order</h2>
+    <p id="orderStatus" class="order-status" role="status" aria-live="polite">No order yet.</p>
+    <ul id="cartLines" class="cart-lines"></ul>
+    <p id="cartEmpty" class="hint">Cart is empty. Add something from the menu — or let an agent do it.</p>
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">€0.00</strong>
+    </div>
+  </aside>
+
+</main>
+
+<!-- ============ Agent console: inspector / simulate / log ============ -->
+<section class="console" aria-label="Agent console">
+  <div class="console-head">
+    <h2>Agent console</h2>
+    <p class="hint">What the agent sees, a way to play the agent yourself, and the round-trip log.</p>
+  </div>
+
+  <div class="console-grid">
+
+    <section class="card panel" aria-label="Tool inspector">
+      <div class="panel-head">
+        <h3>Tool inspector</h3>
+        <button id="refreshInspector" class="ghost-btn" type="button">Refresh</button>
+      </div>
+      <p id="inspectorSource" class="hint"></p>
+      <div id="inspectorList" class="inspector-list"></div>
+    </section>
+
+    <section class="card panel" aria-label="Simulate agent">
+      <div class="panel-head">
+        <h3>Simulate agent</h3>
+      </div>
+      <p class="hint">
+        Each button is a user prompt plus the tool call an agent would make.
+        It invokes the same <code>execute</code> callback a real agent would.
+      </p>
+      <div class="prompt-list" id="promptList"><!-- rendered by app.js --></div>
+
+      <div id="confirmBar" class="confirm-bar" hidden>
+        <p><strong>cancel_order</strong> is destructive and asked for human confirmation.</p>
+        <div class="confirm-actions">
+          <button id="confirmCancelBtn" class="danger-btn" type="button">Yes, cancel the order</button>
+          <button id="dismissConfirmBtn" class="ghost-btn" type="button">Keep it</button>
+        </div>
+      </div>
+
+      <details class="custom-runner">
+        <summary>Call a tool with custom JSON</summary>
+        <label>
+          Tool
+          <select id="customTool"></select>
+        </label>
+        <label>
+          Input (JSON)
+          <textarea id="customInput" rows="4" spellcheck="false">{"itemId": "flat-white", "quantity": 1}</textarea>
+        </label>
+        <button id="customRun" class="primary-btn" type="button">Run tool</button>
+        <p id="customError" class="error-text" role="alert"></p>
+      </details>
+    </section>
+
+    <section class="card panel panel-log" aria-label="Round-trip log">
+      <div class="panel-head">
+        <h3>Round-trip log</h3>
+        <button id="clearLog" class="ghost-btn" type="button">Clear</button>
+      </div>
+      <p class="hint">input → result → UI state, for every invocation.</p>
+      <ol id="logList" class="log-list" aria-live="polite"></ol>
+      <p id="logEmpty" class="hint">Nothing yet. Run a prompt from Simulate agent.</p>
+    </section>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>
+    Dual-shape registration: spec draft <code>window.toolManager</code> →
+    Chrome today <code>document.modelContext</code> → local mock registry.
+    See <code>app.js</code> (<code>registerAgentTool</code>) and <code>README.md</code>.
+  </p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
