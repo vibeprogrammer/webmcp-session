@@ -1,245 +1,436 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<!doctype html>
+<!-- great_slidedecks deck-engine template.
+     Build with: node templates/build-html.mjs <deck-spec.json> <out.html>
+     The builder replaces the TOKENS style block and the SLIDES block below.
+     Zero external requests: inline CSS/JS/SVG only. Fonts = system stacks
+     named by art-direction tokens (see SKILL.md font strategy).
+     Keys: →/Space next · ← prev · Esc/O overview · S presenter · N notes
+           F fullscreen · B blackout · Home/End first/last · #/n deep link -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Website Just Became an MCP Server — Hands-on WebMCP · Maxim Salnikov</title>
-<meta name="description" content="WebMCP talk slides: tools, not clicks. Chrome flat shape today, Dec 2026 spec shape next.">
-<style>
-*{box-sizing:border-box}:root{--bg:#0b0f14;--panel:#131a22;--panel2:#18222d;--text:#f2f5f7;--muted:#9fb0bd;--accent:#22d3ee;--accent2:#a3e635;--warn:#fbbf24;--bad:#fb7185;--border:#263544}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-body{overflow:hidden}
-#deck{position:fixed;inset:0}
-.slide{position:absolute;inset:0;display:none;padding:5vh 6vw 8vh}
-.slide.active{display:flex}
-.slide-inner{margin:auto;width:min(1180px,100%);max-height:100%;overflow:auto;scrollbar-width:none}
-.slide-inner::-webkit-scrollbar{display:none}
-.kicker{letter-spacing:.22em;font-size:clamp(12px,1.4vw,16px);font-weight:700;color:var(--accent);margin-bottom:2.2vh}
-.kicker.demo{color:var(--bad)}
-h1.mega{font-size:clamp(44px,7.2vw,104px);line-height:.98;margin:0 0 3vh;letter-spacing:-.02em}
-h1.mega2{font-size:clamp(44px,6.5vw,92px);margin:0 0 2vh}
-h2{font-size:clamp(36px,5vw,68px);line-height:1.05;margin:0 0 3.5vh;letter-spacing:-.015em}
-h3{margin:0 0 1vh;font-size:clamp(19px,2vw,26px)}
-p{font-size:clamp(18px,2.1vw,27px);line-height:1.45;color:#dbe5ec}
-.lead{font-size:clamp(22px,2.8vw,36px);color:var(--muted);max-width:22em}
-.small-lead{max-width:none} .small{font-size:clamp(15px,1.6vw,20px)} .muted{color:var(--muted)}
-.accent{color:var(--accent)} .mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-code{color:var(--accent2);font-size:.92em}
-.meta{display:flex;gap:2em;flex-wrap:wrap;font-size:clamp(18px,2vw,24px);margin:4vh 0}
-.meta span{color:var(--muted)}
-.pillrow{display:flex;gap:.7em;flex-wrap:wrap;margin:2vh 0}
-.pill{border:1px solid var(--border);background:var(--panel);border-radius:999px;padding:.45em 1em;font-size:clamp(14px,1.5vw,19px)}
-.cards3,.cards2{display:grid;gap:1.2rem;margin:3vh 0}
-.cards3{grid-template-columns:repeat(3,1fr)} .cards2{grid-template-columns:repeat(2,1fr)}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:1.6rem}
-.card p{font-size:clamp(16px,1.7vw,22px);color:var(--muted);margin:0}
-.icon{font-size:40px;color:var(--accent);margin-bottom:1rem}
-.takeaway{font-size:clamp(22px,2.7vw,34px);margin-top:3.5vh}
-.huge-take{font-size:clamp(30px,4vw,52px)}
-.rows{display:grid;gap:1.1rem}
-.row{display:flex;gap:1.4rem;align-items:flex-start;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:1.4rem 1.6rem}
-.row p{margin:0;color:var(--muted);font-size:clamp(16px,1.8vw,23px)}
-.num{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--accent);font-size:24px;font-weight:800;border:1px solid var(--border)}
-.num.bad{color:var(--bad)}
-.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:1.2rem;align-items:stretch;margin:3vh 0}
-.compare:has(>.panel:nth-child(2)){grid-template-columns:1fr 1fr}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:1.7rem}
-.panel p{color:var(--muted);font-size:clamp(16px,1.8vw,23px)}
-.panel.glow{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 50px rgba(34,211,238,.12)}
-.panel.warn{border-color:var(--warn)} .panel.dim{opacity:.82}
-.arrowbig{align-self:center;font-size:44px;color:var(--accent)}
-.honesty{border-left:5px solid var(--warn);background:#1d1a10;padding:1.2rem 1.5rem;border-radius:0 14px 14px 0;font-size:clamp(17px,1.9vw,24px);line-height:1.5}
-.diagram{display:flex;gap:.9rem;align-items:stretch;margin:4vh 0;flex-wrap:wrap}
-.box{flex:1 1 160px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:1.5rem;display:flex;flex-direction:column;gap:.6rem;font-size:clamp(17px,1.9vw,24px)}
-.box span{color:var(--muted);font-size:.82em;line-height:1.4}
-.box.accentbox{border-color:var(--accent2)}
-.arr{align-self:center;font-size:34px;color:var(--accent)}
-.code{background:#0d141c;border:1px solid var(--border);border-radius:18px;padding:1.6rem 1.8rem;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(15px,1.85vw,24px);line-height:1.55;color:#e6edf3;margin:2vh 0}
-.code .k{color:#c792ea} .code .s{color:#a3e635} .code .f{color:#22d3ee} .code .p{color:#fbbf24} .code .c{color:#7d8fa0;font-style:italic} .code .n{color:#fb7185} .code .t{color:#22d3ee}
-.cols2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
-.colh{color:var(--accent)}
-.legend{display:flex;gap:1.4em;flex-wrap:wrap;color:var(--muted);font-size:clamp(14px,1.5vw,19px)}
-.legend b{color:var(--text)}
-.book{display:grid;grid-template-columns:320px 1fr;gap:3rem;align-items:center}
-.cover{aspect-ratio:3/4;background:linear-gradient(150deg,#164e63,#0b0f14 70%);border:1px solid var(--accent);border-radius:10px 22px 22px 10px;padding:2rem;display:flex;flex-direction:column;justify-content:space-between}
-.cover span{font-size:44px;font-weight:900;line-height:1.05} .cover small{color:var(--muted);font-size:17px;line-height:1.5}
-.biglink{font-size:clamp(26px,3.2vw,42px)} .biglink b{color:var(--accent)}
-.res{display:grid;gap:1rem}
-.res div{display:flex;justify-content:space-between;gap:2rem;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.4rem;font-size:clamp(16px,1.9vw,24px)}
-.res span{color:var(--muted);text-align:right}
-.check{list-style:none;padding:0;display:grid;gap:1rem;font-size:clamp(20px,2.4vw,31px)}
-.check li::before{content:"☐ ";color:var(--accent2)}
-.slidenum{position:absolute;right:2vw;bottom:3.2vh;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
-#progress{position:fixed;left:0;top:0;height:5px;background:var(--accent);width:0;z-index:50;transition:width .25s}
-#counter{position:fixed;left:2vw;bottom:2.4vh;color:var(--muted);font-size:14px;z-index:50}
-#hint{position:fixed;right:2vw;bottom:2.4vh;color:#5c7182;font-size:13px;z-index:50}
-.zone{position:fixed;top:0;bottom:0;width:12%;z-index:40;cursor:pointer;background:transparent;border:0}
-#zone-prev{left:0} #zone-next{right:0}
-.zone:hover{background:linear-gradient(90deg,rgba(34,211,238,.07),transparent)}
-#zone-next:hover{background:linear-gradient(270deg,rgba(34,211,238,.07),transparent)}
-#notes{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#101820f2;border-top:2px solid var(--accent);padding:1.1rem 2rem 1.4rem;display:none}
-#notes.open{display:block}
-#notes h4{margin:0 0 .4rem;color:var(--accent);font-size:15px;letter-spacing:.15em}
-#notes p{margin:0;font-size:19px;color:var(--text)}
-body.overview{overflow:auto} body.overview #deck{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;padding:24px}
-body.overview .slide{position:relative;display:flex;inset:auto;height:260px;padding:18px;border:1px solid var(--border);border-radius:16px;background:var(--panel);cursor:pointer;overflow:hidden}
-body.overview .slide.active{outline:3px solid var(--accent)}
-body.overview .slide-inner{transform:scale(.62);transform-origin:top left;width:161%;margin:0;overflow:hidden;pointer-events:none}
-body.overview .zone,body.overview #hint{display:none}
-@media (max-width:800px){.cards3,.cards2,.cols2,.compare,.book{grid-template-columns:1fr}.arrowbig,.arr{transform:rotate(90deg);justify-self:center}.res div{flex-direction:column}.res span{text-align:left}#hint{display:none}}
-@media print{
- @page{size:landscape;margin:10mm}
- body{overflow:visible;background:#fff;color:#111}
- #progress,#counter,#hint,.zone,#notes{display:none!important}
- #deck{position:static}
- .slide{position:relative!important;display:flex!important;inset:auto;min-height:92vh;page-break-after:always;border-bottom:1px solid #ccc;padding:6vh 4vw}
- .card,.panel,.row,.box,.res div{background:#f4f6f8;border-color:#bbb} .code{background:#f4f6f8;color:#111}
- p,.card p,.row p,.panel p,.lead,.box span,.res span{color:#333} .slidenum{color:#666}
+<title>Your Website Just Became an MCP Server</title>
+<style id="tokens">
+:root{
+  --ground:#11161A; --ink:#F2EFE6; --accent:#F05A12;
+  --accent-2:#2EC4A6; --muted:#9AA7AD; --field:#1C262D;
+  --code-ground:#0A0F12; --code-ink:#E8F0EC;
+  --font-display:"Avenir Next Condensed","Futura","Trebuchet MS",sans-serif;
+  --font-body:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+  --font-mono:"SF Mono",ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  --radius:0px; --rule:3px;
 }
-</style></head>
+</style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111;overflow:hidden}
+body{font-family:var(--font-body);color:var(--ink)}
+#stage-wrap{position:fixed;inset:0;display:grid;place-items:center;background:#111}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center;background:var(--ground);overflow:hidden}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;padding:96px 120px;display:none;flex-direction:column;background:var(--ground);color:var(--ink)}
+.slide.active{display:flex}
+.slide.invert{background:var(--ink);color:var(--ground)}
+.slide.accent-field{background:var(--accent);color:var(--ground)}
+.kicker{font-family:var(--font-mono);font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+.invert .kicker,.accent-field .kicker{color:inherit;opacity:.75}
+.headline{font-family:var(--font-display);font-weight:700;font-size:64px;line-height:1.02;letter-spacing:-.02em;max-width:30ch}
+.body{font-size:32px;line-height:1.45;max-width:55ch}
+.caption{font-size:22px;color:var(--muted);margin-top:20px}
+.folio{position:absolute;left:64px;bottom:44px;font-family:var(--font-mono);font-size:20px;color:var(--muted)}
+.motif{position:absolute;pointer-events:none}
+/* fragments: progressive reveal */
+[data-fragment]{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+[data-fragment].shown{opacity:1;transform:none}
+[data-fragment="dim"].shown{opacity:.35}
+@media (prefers-reduced-motion:reduce){[data-fragment]{transition:none;transform:none}*{animation:none!important;transition:none!important}}
+/* chrome */
+#progress{position:fixed;left:0;bottom:0;height:4px;background:var(--accent);width:0;z-index:50;transition:width .3s ease}
+#counter{position:fixed;right:22px;bottom:16px;z-index:50;font-family:var(--font-mono);font-size:15px;color:#fff;mix-blend-mode:difference}
+#blackout{position:fixed;inset:0;background:#000;z-index:90;display:none}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;z-index:80;background:rgba(10,10,10,.94);color:#F2EDE3;padding:28px 40px;font-size:20px;line-height:1.55;display:none;white-space:pre-wrap}
+body.notes-on #notes{display:block}
+/* overview grid */
+body.overview{overflow:auto}
+body.overview #stage-wrap{position:static;display:block;padding:32px}
+body.overview #stage{width:auto;height:auto;transform:none!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:24px;background:transparent;overflow:visible}
+body.overview .slide{display:flex;position:relative;width:100%;height:auto;aspect-ratio:16/9;padding:36px;overflow:hidden;cursor:pointer;outline:2px solid transparent}
+body.overview .slide:hover{outline-color:var(--accent)}
+body.overview .slide>*{zoom:.24}
+body.overview [data-fragment]{opacity:1;transform:none}
+/* ---- archetypes ---- */
+.arch-big-statement,.arch-section-divider,.arch-closing{justify-content:center}
+.arch-big-statement .headline{font-size:128px;max-width:18ch}
+.arch-big-statement .accent-word{color:var(--accent)}
+.arch-section-divider .numeral{font-family:var(--font-display);font-size:300px;line-height:.9;color:var(--accent);font-weight:800}
+.arch-section-divider .headline{font-size:96px}
+.arch-assertion-evidence .evidence{flex:1;margin-top:48px;display:grid;place-items:center;min-height:0}
+.arch-assertion-evidence .evidence svg,.arch-assertion-evidence .evidence img{max-width:100%;max-height:100%}
+.arch-code-hero .code,.arch-code-morph .code{background:var(--code-ground);color:var(--code-ink);border-radius:var(--radius);padding:56px 64px;margin-top:48px;font-family:var(--font-mono);font-size:34px;line-height:1.55;overflow:hidden;white-space:pre}
+.arch-code-hero .code .dim-line{opacity:.5}
+.arch-code-hero .code .hot-line{background:color-mix(in srgb,var(--accent) 32%,transparent)}
+.shiki{background:transparent!important}
+.arch-diagram-build,.arch-code-hero,.arch-code-morph{justify-content:center}
+.arch-diagram-build .diagram{flex:1;display:grid;place-items:center;margin-top:40px;min-height:0}
+.arch-diagram-build svg{max-width:100%;max-height:100%}
+.diagram-steps{display:flex;gap:0;margin-top:40px;align-items:stretch}
+.diagram-steps .step{flex:1;border-top:var(--rule) solid var(--ink);padding:24px 28px 0 0}
+.diagram-steps .step h3{font-family:var(--font-display);font-size:38px;margin-bottom:10px}
+.diagram-steps .step p{font-size:25px;line-height:1.4;color:var(--muted)}
+.arch-comparison .cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px;flex:1}
+.arch-comparison .col{padding:48px 56px}
+.arch-comparison .col.before{background:var(--field)}
+.arch-comparison .col.after{background:var(--ink);color:var(--ground)}
+.arch-comparison .col h3{font-family:var(--font-mono);font-size:22px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:28px;color:var(--accent)}
+.arch-comparison .col .big{font-family:var(--font-display);font-size:56px;line-height:1.1}
+.arch-timeline .track{position:relative;margin-top:180px;border-top:var(--rule) solid var(--ink);display:flex}
+.arch-timeline .event{flex:1;padding:36px 32px 0 0;position:relative}
+.arch-timeline .event::before{content:"";position:absolute;top:-13px;left:0;width:22px;height:22px;border-radius:50%;background:var(--accent)}
+.arch-timeline .event .when{font-family:var(--font-mono);font-size:24px;color:var(--accent);margin-bottom:14px}
+.arch-timeline .event h3{font-family:var(--font-display);font-size:38px;line-height:1.15;margin-bottom:10px}
+.arch-timeline .event p{font-size:24px;line-height:1.4;color:var(--muted)}
+.arch-stat-monument{justify-content:center}
+.arch-stat-monument .stat{font-family:var(--font-display);font-weight:800;font-size:340px;line-height:.92;letter-spacing:-.03em;color:var(--accent)}
+.arch-stat-monument .headline{font-size:56px;margin-top:36px}
+.arch-quote{justify-content:center}
+.arch-quote blockquote{font-family:var(--font-display);font-size:84px;line-height:1.12;letter-spacing:-.015em;max-width:26ch}
+.arch-quote .attribution{margin-top:48px;font-size:28px;color:var(--muted)}
+.arch-quote .attribution b{color:var(--accent)}
+.arch-live-demo{justify-content:center;align-items:flex-start}
+.arch-live-demo .headline{font-size:110px}
+.arch-live-demo .demo-cue{margin-top:56px;font-family:var(--font-mono);font-size:28px;border:var(--rule) solid var(--accent);color:var(--accent);padding:22px 34px;border-radius:var(--radius)}
+.arch-ruled-index .rows{margin-top:56px}
+.arch-ruled-index .row{display:flex;align-items:baseline;gap:40px;padding:30px 0;border-top:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.arch-ruled-index .row:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.arch-ruled-index .row .no{font-family:var(--font-mono);font-size:24px;color:var(--accent);width:72px;flex:none}
+.arch-ruled-index .row .row-title{font-family:var(--font-display);font-size:48px;flex:1}
+.arch-ruled-index .row .meta{font-family:var(--font-mono);font-size:22px;color:var(--muted)}
+.arch-closing .headline{font-size:110px;max-width:20ch}
+.arch-closing .resources{margin-top:64px;font-family:var(--font-mono);font-size:28px;line-height:1.9}
+.arch-closing .resources a{color:var(--accent)}
+/* print: every slide, fragments expanded, one per page */
+@media print{
+  html,body{overflow:visible;background:#fff}
+  #stage-wrap{position:static;display:block}
+  #stage{transform:none!important;width:1920px;height:auto;overflow:visible}
+  .slide{display:flex!important;position:relative;page-break-after:always}
+  [data-fragment]{opacity:1!important;transform:none!important}
+  #progress,#counter,#notes,#blackout{display:none!important}
+}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+</style>
+</head>
 <body>
-<div id="progress" aria-hidden="true"></div>
-<main id="deck" aria-live="polite">
-<section class="slide" data-title="Title" data-notes="0:00–1:00 · Open cold. Promise: by the end, a plain page becomes agent-operable — live. No setup lecture yet." aria-label="Slide 1: Title"><div class="slide-inner"><div class="kicker">HANDS-ON WEBMCP</div><h1 class="mega">Your Website Just<br>Became an <span class="accent">MCP Server</span></h1><p class="lead">Tools, not clicks — exposing your page's real capabilities to AI agents, in the browser.</p><div class="meta"><strong>Maxim Salnikov</strong><span>Author, <em>Tools, Not Clicks</em></span></div><div class="pillrow"><span class="pill">40 min</span><span class="pill">Live demo</span><span class="pill">Chrome 156 baseline</span></div></div><div class="slidenum">1 / 27</div></section>
-<section class="slide" data-title="The agent is already on your site" data-notes="1:00–2:30 · Ask: who has watched an agent drive their site? Name the three hacks: scraping, selectors, screenshots." aria-label="Slide 2: The agent is already on your site"><div class="slide-inner"><div class="kicker">THE REALITY</div><h2>The agent is already<br>on your site</h2><div class="cards3"><div class="card"><div class="icon">⌗</div><h3>Scraping</h3><p>Reading your DOM like it's an API contract. It isn't one.</p></div><div class="card"><div class="icon">◎</div><h3>Selectors</h3><p><code>.btn-primary:nth-child(3)</code> — one redesign away from broken.</p></div><div class="card"><div class="icon">▣</div><h3>Screenshots</h3><p>Pixels in, guesses out. Expensive, slow, ambiguous.</p></div></div><p class="takeaway">Agents will operate your site. The only question: <b>on your terms, or theirs?</b></p></div><div class="slidenum">2 / 27</div></section>
-<section class="slide" data-title="Why DOM reverse-engineering breaks" data-notes="2:30–4:00 · Three failure modes. Stress unsafe: agent can&#x27;t tell &#x27;delete&#x27; from &#x27;save draft&#x27; by styling." aria-label="Slide 3: Why DOM reverse-engineering breaks"><div class="slide-inner"><div class="kicker">THE PROBLEM</div><h2>Why DOM reverse-engineering breaks</h2><div class="rows"><div class="row"><span class="num bad">1</span><div><h3>Brittle</h3><p>Class names, layout, A/B tests — every visual change is a breaking API change nobody announced.</p></div></div><div class="row"><span class="num bad">2</span><div><h3>Ambiguous</h3><p>Is that button <em>checkout</em>, <em>save for later</em>, or a trap for bots? The DOM doesn't say.</p></div></div><div class="row"><span class="num bad">3</span><div><h3>Unsafe</h3><p>No declared boundary between reading and destroying. Consent becomes guesswork.</p></div></div></div></div><div class="slidenum">3 / 27</div></section>
-<section class="slide" data-title="Structured discovery beats guessing" data-notes="4:00–5:00 · Pivot slide. Land the phrase &#x27;tools, not clicks&#x27; — it returns all talk." aria-label="Slide 4: Structured discovery beats guessing"><div class="slide-inner"><div class="kicker">THE SHIFT</div><h2>Structured discovery<br>beats guessing</h2><div class="compare"><div class="panel dim"><h3>✕ Clicks</h3><p>Agent infers intent from pixels &amp; markup</p><p class="mono">find → guess → click → hope → re-read</p></div><div class="arrowbig">→</div><div class="panel glow"><h3>✓ Tools</h3><p>Page declares intent, inputs &amp; results</p><p class="mono">discover → select → invoke → trust</p></div></div><p class="takeaway">Stop making agents reverse-engineer your UI. <b>Publish the contract.</b></p></div><div class="slidenum">4 / 27</div></section>
-<section class="slide" data-title="What WebMCP is" data-notes="5:00–7:00 · Define plainly, then honesty box: origin trial, draft spec, Chrome 156 tested baseline. Do not oversell stability." aria-label="Slide 5: What WebMCP is"><div class="slide-inner"><div class="kicker">WEBMCP IN ONE SLIDE</div><h2>What WebMCP is</h2><div class="cards3"><div class="card"><h3>MCP-inspired</h3><p>The tool model you know from MCP — name, description, schema, result.</p></div><div class="card"><h3>In-browser</h3><p>Tools live in the page, run in the page, with the page's state.</p></div><div class="card"><h3>No server</h3><p>Page-hosted. No extra backend to deploy, auth, or keep in sync.</p></div></div><div class="honesty"><b>Status, honestly:</b> origin trial in Chrome · spec still a draft · runnable today in the Chrome flat shape · tested baseline for this talk: <b>Chrome 156</b>.</div></div><div class="slidenum">5 / 27</div></section>
-<section class="slide" data-title="Exposure model" data-notes="7:00–8:30 · Reassure: secure context, user&#x27;s own session, user watches. Agent acts as the user, visibly." aria-label="Slide 6: Exposure model"><div class="slide-inner"><div class="kicker">EXPOSURE MODEL</div><h2>Your session. Your screen.<br>Your call.</h2><div class="diagram"><div class="box">🔒<b>Secure context</b><span>HTTPS page only</span></div><div class="arr">→</div><div class="box">👤<b>User session</b><span>Same auth as the human</span></div><div class="arr">→</div><div class="box">👁<b>User watches</b><span>Actions happen in the open</span></div></div><p class="takeaway">The agent doesn't get a back door. It gets <b>a declared front door</b> — and you hold the keys.</p></div><div class="slidenum">6 / 27</div></section>
-<section class="slide" data-title="Anatomy of a tool" data-notes="8:30–10:30 · Walk the object top to bottom. This exact flat shape is what runs today — say so explicitly." aria-label="Slide 7: Anatomy of a tool"><div class="slide-inner"><div class="kicker">ANATOMY · CHROME FLAT SHAPE — RUNNABLE TODAY</div><h2>Anatomy of a tool</h2><pre class="code"><code><span class="p">document</span>.<span class="p">modelContext</span>.<span class="f">registerTool</span>({
-  <span class="p">name</span>: <span class="s">"search_menu"</span>,
-  <span class="p">title</span>: <span class="s">"Search the menu"</span>,
-  <span class="p">description</span>: <span class="s">"Search Northbeam Coffee menu items by name or tag."</span>,
-  <span class="p">inputSchema</span>: { <span class="p">type</span>: <span class="s">"object"</span>, <span class="p">properties</span>: { <span class="c">/* … */</span> } },
-  <span class="p">execute</span>: <span class="k">async</span> (input) =&gt; { <span class="c">/* run it, return result */</span> },
-  <span class="p">annotations</span>: { <span class="p">readOnlyHint</span>: <span class="k">true</span> }
-}, { <span class="p">signal</span> });  <span class="c">// AbortSignal = lifecycle</span></code></pre><div class="legend"><span><b>name</b> stable id</span><span><b>description</b> routing</span><span><b>inputSchema</b> contract</span><span><b>execute</b> your code</span><span><b>annotations</b> safety hints</span></div></div><div class="slidenum">7 / 27</div></section>
-<section class="slide" data-title="Imperative vs declarative" data-notes="10:30–12:00 · Imperative = JS registration. Declarative = annotate a form you already have. Same discovery surface." aria-label="Slide 8: Imperative vs declarative"><div class="slide-inner"><div class="kicker">TWO WAYS IN</div><h2>Imperative vs declarative</h2><div class="cols2"><div><h3 class="colh">Imperative — JavaScript</h3><pre class="code"><code><span class="p">document</span>.<span class="p">modelContext</span>
-  .<span class="f">registerTool</span>({ <span class="c">/* … */</span> },
-    { <span class="p">signal</span> });</code></pre><p class="small">Full control: dynamic tools, rich logic, any state.</p></div><div><h3 class="colh">Declarative — HTML form</h3><pre class="code"><code><span class="t">&lt;form</span> <span class="p">toolname</span>=<span class="s">"checkout"</span>
-  <span class="p">tooldescription</span>=<span class="s">"Place the order
-    for items in the cart"</span><span class="t">&gt;</span>
-  <span class="c">&lt;!-- your existing fields --&gt;</span>
-<span class="t">&lt;/form&gt;</span></code></pre><p class="small">Annotate a form you already ship. The browser exposes it as a tool.</p></div></div></div><div class="slidenum">8 / 27</div></section>
-<section class="slide" data-title="Discovery to invocation" data-notes="12:00–13:00 · Trace one round-trip slowly. This is the mental model for the demo." aria-label="Slide 9: Discovery to invocation"><div class="slide-inner"><div class="kicker">THE ROUND-TRIP</div><h2>Discovery → selection → invocation</h2><div class="diagram vertical-ish"><div class="box"><b>1 · Discover</b><span>Agent lists tools the page registered</span></div><div class="arr">→</div><div class="box"><b>2 · Select</b><span>Description + schema match the goal</span></div><div class="arr">→</div><div class="box"><b>3 · Invoke</b><span>Your <code>execute</code> runs in-page</span></div><div class="arr">→</div><div class="box accentbox"><b>4 · Result</b><span>Structured state back to agent</span></div></div><p class="takeaway">No pixels. No selectors. <b>A contract, end to end.</b></p></div><div class="slidenum">9 / 27</div></section>
-<section class="slide" data-title="Demo cue" data-notes="13:00–14:00 · Switch to demo/. Northbeam Coffee: plain page first, then agent-operable. Set expectation: three imperative tools + one declarative form." aria-label="Slide 10: Demo cue"><div class="slide-inner"><div class="kicker demo">● LIVE DEMO</div><h1 class="mega2">Northbeam Coffee</h1><p class="lead">A plain coffee-shop page → an agent-operable one.</p><div class="pillrow"><span class="pill mono">search_menu</span><span class="pill mono">add_to_order</span><span class="pill mono">cancel_order</span><span class="pill mono">checkout ⟨form⟩</span></div><p class="small muted">demo/ — follow along; everything shown runs in Chrome 156.</p></div><div class="slidenum">10 / 27</div></section>
-<section class="slide" data-title="Demo: register a tool live" data-notes="14:00–17:00 · Type/paste registerTool for add_to_order. Narrate name/description/execute. Refresh, show it registered." aria-label="Slide 11: Demo: register a tool live"><div class="slide-inner"><div class="kicker demo">● DEMO · REGISTER LIVE</div><h2>Register an imperative tool</h2><pre class="code"><code><span class="k">const</span> controller = <span class="k">new</span> <span class="f">AbortController</span>();
-
-<span class="p">document</span>.<span class="p">modelContext</span>.<span class="f">registerTool</span>({
-  <span class="p">name</span>: <span class="s">"add_to_order"</span>,
-  <span class="p">title</span>: <span class="s">"Add item to order"</span>,
-  <span class="p">description</span>: <span class="s">"Add a menu item to the current order by id."</span>,
-  <span class="p">inputSchema</span>: {
-    <span class="p">type</span>: <span class="s">"object"</span>,
-    <span class="p">properties</span>: {
-      <span class="p">itemId</span>: { <span class="p">type</span>: <span class="s">"string"</span> },
-      <span class="p">qty</span>:    { <span class="p">type</span>: <span class="s">"number"</span> }
-    },
-    <span class="p">required</span>: [<span class="s">"itemId"</span>]
-  },
-  <span class="p">execute</span>: <span class="k">async</span> ({ itemId, qty = <span class="n">1</span> }) =&gt;
-    <span class="f">addToOrder</span>(itemId, qty)   <span class="c">// same code the button calls</span>
-}, { <span class="p">signal</span>: controller.<span class="p">signal</span> });</code></pre></div><div class="slidenum">11 / 27</div></section>
-<section class="slide" data-title="Demo: schema + validation" data-notes="17:00–19:00 · Key line: loose schema, strict code. Schema guides the model; your callback enforces reality. Return errors as results, don&#x27;t throw blindly." aria-label="Slide 12: Demo: schema + validation"><div class="slide-inner"><div class="kicker demo">● DEMO · SCHEMA + VALIDATION</div><h2>Loose schema.<br><span class="accent">Strict code.</span></h2><div class="cols2"><div><h3 class="colh">Schema guides</h3><p class="small">Types, enums, required fields — enough for the model to call correctly <em>most</em> of the time.</p></div><div><h3 class="colh">Callback enforces</h3><pre class="code"><code><span class="p">execute</span>: <span class="k">async</span> ({ itemId, qty }) =&gt; {
-  <span class="k">if</span> (!<span class="f">menu</span>.<span class="f">has</span>(itemId))
-    <span class="k">return</span> { <span class="p">error</span>: <span class="s">`Unknown item: ${itemId}`</span> };
-  <span class="k">const</span> n = <span class="f">clampQty</span>(qty); <span class="c">// never trust raw input</span>
-  <span class="k">return</span> <span class="f">addToOrder</span>(itemId, n);
-}</code></pre></div></div><p class="takeaway">The schema is a hint to a model. <b>Validation is your job.</b></p></div><div class="slidenum">12 / 27</div></section>
-<section class="slide" data-title="Demo: lifecycle" data-notes="19:00–20:30 · Abort the controller, tool disappears. Tie to SPA mount/teardown — register on mount, abort on unmount." aria-label="Slide 13: Demo: lifecycle"><div class="slide-inner"><div class="kicker demo">● DEMO · LIFECYCLE</div><h2>Mount. Teardown.<br>AbortSignal.</h2><pre class="code"><code><span class="c">// component mounts</span>
-<span class="k">const</span> controller = <span class="k">new</span> <span class="f">AbortController</span>();
-<span class="p">document</span>.<span class="p">modelContext</span>.<span class="f">registerTool</span>(
-  tool, { <span class="p">signal</span>: controller.<span class="p">signal</span> });
-
-<span class="c">// component unmounts / route changes</span>
-controller.<span class="f">abort</span>();   <span class="c">// tool is unregistered</span></code></pre><p class="takeaway">Tools follow UI lifetime. <b>No stale tools pointing at dead state.</b></p></div><div class="slidenum">13 / 27</div></section>
-<section class="slide" data-title="Demo: inspect + trigger" data-notes="20:30–23:00 · Open Model Context Tool Inspector / built-in panel, list tools, trigger add_to_order, watch UI + result agree." aria-label="Slide 14: Demo: inspect + trigger"><div class="slide-inner"><div class="kicker demo">● DEMO · INSPECT &amp; TRIGGER</div><h2>See what the agent sees</h2><div class="rows"><div class="row"><span class="num">1</span><div><h3>Inspect</h3><p>Model Context Tool Inspector / built-in panel — list every registered tool.</p></div></div><div class="row"><span class="num">2</span><div><h3>Trigger</h3><p>Invoke <code>add_to_order</code> with real input. Watch the cart update.</p></div></div><div class="row"><span class="num">3</span><div><h3>Verify</h3><p>Result returned to the agent matches the UI the human sees.</p></div></div></div><p class="takeaway">If you can't inspect it, <b>you can't debug the agent's view of you.</b></p></div><div class="slidenum">14 / 27</div></section>
-<section class="slide" data-title="Descriptions are routing" data-notes="23:00–25:00 · Bad description = misrouting + hallucinated params. Read both aloud; difference is obvious." aria-label="Slide 15: Descriptions are routing"><div class="slide-inner"><div class="kicker">AUTHORING</div><h2>Descriptions are routing</h2><div class="compare"><div class="panel dim"><h3>✕ Vague</h3><p class="mono">"Handles orders."</p><p>Which orders? Add, cancel, refund? The model guesses — and invents parameters.</p></div><div class="panel glow"><h3>✓ Routing-grade</h3><p class="mono">"Add a menu item to the current order by id. Use search_menu first to find ids."</p><p>Action, object, prerequisite. Misrouting drops.</p></div></div><p class="takeaway">Write descriptions like <b>API docs for a reader who cannot ask follow-ups.</b></p></div><div class="slidenum">15 / 27</div></section>
-<section class="slide" data-title="Schema design" data-notes="25:00–26:30 · Enums over free text, raw user values (don&#x27;t make model convert), minimal required." aria-label="Slide 16: Schema design"><div class="slide-inner"><div class="kicker">AUTHORING</div><h2>Schema design that helps the model</h2><div class="cards3"><div class="card"><h3>Enums, not essays</h3><p><code>size: "S" | "M" | "L"</code> beats free-text the model must spell perfectly.</p></div><div class="card"><h3>Raw user values</h3><p>Accept what the user said; normalize in code. Don't make the model do your conversions.</p></div><div class="card"><h3>Minimal required</h3><p>Require only what you truly need. Defaults live in your callback.</p></div></div></div><div class="slidenum">16 / 27</div></section>
-<section class="slide" data-title="Return results after UI updates" data-notes="26:30–28:00 · Update UI first, then return state agent can trust: ids, totals, what&#x27;s next. Not &#x27;OK&#x27;." aria-label="Slide 17: Return results after UI updates"><div class="slide-inner"><div class="kicker">AUTHORING</div><h2>Return state the agent can trust</h2><pre class="code"><code><span class="p">execute</span>: <span class="k">async</span> (input) =&gt; {
-  <span class="k">const</span> order = <span class="f">addToOrder</span>(input);  <span class="c">// 1. update UI first</span>
-  <span class="f">renderCart</span>(order);                 <span class="c">// 2. human sees it</span>
-  <span class="k">return</span> {                          <span class="c">// 3. agent can trust it</span>
-    <span class="p">orderId</span>: order.<span class="p">id</span>,
-    <span class="p">items</span>: order.<span class="p">items</span>,
-    <span class="p">total</span>: order.<span class="p">total</span>
-  };
-}</code></pre><p class="takeaway"><code>"OK"</code> is not a result. <b>Ids, totals, next state — that's a result.</b></p></div><div class="slidenum">17 / 27</div></section>
-<section class="slide" data-title="Pitfalls" data-notes="28:00–29:30 · Four pitfalls, one line each. Duplicate names and stale registrations bite first in SPAs." aria-label="Slide 18: Pitfalls"><div class="slide-inner"><div class="kicker">PITFALLS</div><h2>Four ways this bites</h2><div class="cards2"><div class="card"><h3>Duplicate names</h3><p>Registering the same <code>name</code> twice — guard or abort the old one first.</p></div><div class="card"><h3>Circular schemas</h3><p>Self-referencing <code>inputSchema</code> objects break serialization. Keep schemas plain data.</p></div><div class="card"><h3>Stale registrations</h3><p>Tool outlives its component. AbortSignal on teardown, every time.</p></div><div class="card"><h3>No description</h3><p>Undescribed tools don't get selected — or get selected wrongly.</p></div></div></div><div class="slidenum">18 / 27</div></section>
-<section class="slide" data-title="Annotations &amp; consent" data-notes="29:30–30:00 · readOnlyHint for safe tools; destructive = human yes. cancel_order is the example." aria-label="Slide 19: Annotations &amp; consent"><div class="slide-inner"><div class="kicker">SAFETY</div><h2>Annotations &amp; consent</h2><div class="compare"><div class="panel glow"><h3>Read-only</h3><p class="mono">annotations: { readOnlyHint: true }</p><p><code>search_menu</code> — safe to call freely.</p></div><div class="panel warn"><h3>Destructive</h3><p class="mono">cancel_order · checkout</p><p>Irreversible or money-moving actions need a <b>human yes</b> before they run.</p></div></div><p class="takeaway">Hints help the agent behave. <b>Consent gates make it safe.</b></p></div><div class="slidenum">19 / 27</div></section>
-<section class="slide" data-title="Where it&#x27;s going" data-notes="30:00–32:00 · CRITICAL honesty: spec shape is Dec 2026 draft direction, NOT in verified Chrome build. Chrome flat shape is today&#x27;s runnable. Dual-shape helper bridges." aria-label="Slide 20: Where it&#x27;s going"><div class="slide-inner"><div class="kicker">WHERE IT'S GOING</div><h2>Two shapes. One honest label each.</h2><div class="compare"><div class="panel glow"><h3>Today — Chrome flat shape ✓ runnable</h3><p class="mono">document.modelContext<br>.registerTool({…}, {signal})</p><p>Origin trial · Chrome 156 tested baseline.</p></div><div class="panel dim"><h3>Dec 2026 spec shape — direction, not verified in Chrome</h3><p class="mono">window.toolManager<br>naturalLanguageProperties<br>tool.execute()</p><p>Where it's going. <b>Not in the verified Chrome build</b> used here.</p></div></div><p class="takeaway">Ship the flat shape. <b>Isolate it behind a dual-shape helper</b> so the spec shape is a swap, not a rewrite.</p></div><div class="slidenum">20 / 27</div></section>
-<section class="slide" data-title="Accelerate: the skill" data-notes="32:00–33:30 · Skill packages scanner, template, references. Agent does the grunt work; you review." aria-label="Slide 21: Accelerate: the skill"><div class="slide-inner"><div class="kicker">ACCELERATE</div><h2>Let your agent write the tools</h2><p class="lead small-lead">WebMCP agent skill — <span class="mono">github.com/webmaxru/web-ai-agent-skills</span> · <span class="mono">skills/webmcp</span></p><div class="cards3"><div class="card"><h3>Scanner</h3><p class="mono small">scripts/find-webmcp-targets.mjs</p><p>Finds tool-worthy actions in your codebase.</p></div><div class="card"><h3>Template</h3><p class="mono small">assets/model-context-registry.template.ts</p><p>Registry scaffolding, ready to adapt.</p></div><div class="card"><h3>References</h3><p class="mono small">references/</p><p>Patterns, pitfalls, shape guidance.</p></div></div></div><div class="slidenum">21 / 27</div></section>
-<section class="slide" data-title="Install the skill" data-notes="33:30–34:30 · Two install paths, read exactly. Plugin marketplace name: web-ai-skills." aria-label="Slide 22: Install the skill"><div class="slide-inner"><div class="kicker">INSTALL</div><h2>Install the skill</h2><pre class="code"><code><span class="c"># APM</span>
-apm install webmaxru/web-ai-agent-skills/skills/webmcp
-
-<span class="c"># skills CLI</span>
-npx skills add webmaxru/web-ai-agent-skills --skill webmcp</code></pre><p class="takeaway">Also available via the <b class="mono">web-ai-skills</b> plugin marketplace.</p></div><div class="slidenum">22 / 27</div></section>
-<section class="slide" data-title="First tool in minutes" data-notes="34:30–36:00 · Workflow loop: scan, template, adapt, validate in inspector. Start read-only." aria-label="Slide 23: First tool in minutes"><div class="slide-inner"><div class="kicker">WORKFLOW</div><h2>First tool in minutes</h2><div class="diagram"><div class="box"><b>1 · Scan</b><span>find-webmcp-targets</span></div><div class="arr">→</div><div class="box"><b>2 · Template</b><span>registry scaffold</span></div><div class="arr">→</div><div class="box"><b>3 · Adapt</b><span>your action, your schema</span></div><div class="arr">→</div><div class="box accentbox"><b>4 · Validate</b><span>inspector round-trip</span></div></div><p class="takeaway">Start with one <b>read-only</b> tool. Earn trust, then add writes.</p></div><div class="slidenum">23 / 27</div></section>
-<section class="slide" data-title="What&#x27;s next" data-notes="36:00–37:30 · Signals, no predictions with dates invented: Chrome milestones, W3C Agentic Web WG charter, origin trial progress." aria-label="Slide 24: What&#x27;s next"><div class="slide-inner"><div class="kicker">WHAT'S NEXT</div><h2>Signals to watch</h2><div class="rows"><div class="row"><span class="num">◐</span><div><h3>Chrome milestones</h3><p>Origin trial → stable path for the flat shape, and when the spec shape lands in a build.</p></div></div><div class="row"><span class="num">◐</span><div><h3>W3C Agentic Web WG</h3><p>Charter and standardization — where <code>window.toolManager</code> shape gets decided in the open.</p></div></div><div class="row"><span class="num">◐</span><div><h3>Origin trial</h3><p>Real-site feedback shaping the API before it freezes.</p></div></div></div><p class="small muted">Draft today means: build behind a helper, expect change, keep tools small.</p></div><div class="slidenum">24 / 27</div></section>
-<section class="slide" data-title="Book" data-notes="37:30–38:30 · Book details exact: v3.2.1 Third edition Dec 2026, free at webmcp.salnikov.no, demos repo." aria-label="Slide 25: Book"><div class="slide-inner"><div class="kicker">THE BOOK</div><div class="book"><div class="cover"><span>TOOLS,<br>NOT CLICKS</span><small>Building Agent-Ready Websites<br>with WebMCP</small></div><div><h2>Tools, Not Clicks</h2><p class="lead">Building Agent-Ready Websites with WebMCP</p><div class="pillrow"><span class="pill">v3.2.1</span><span class="pill">Third edition</span><span class="pill">December 2026</span></div><p class="biglink">Free at <b>webmcp.salnikov.no</b></p><p class="small muted">With a demos repo — every pattern in this talk, runnable.</p></div></div></div><div class="slidenum">25 / 27</div></section>
-<section class="slide" data-title="Resources" data-notes="38:30–39:00 · Point at links; slides + demo repo carry exact URLs. Don&#x27;t read them all." aria-label="Slide 26: Resources"><div class="slide-inner"><div class="kicker">RESOURCES</div><h2>Take these with you</h2><div class="res"><div><b>Book (free)</b><span>webmcp.salnikov.no</span></div><div><b>Agent skill</b><span>github.com/webmaxru/web-ai-agent-skills — skills/webmcp</span></div><div><b>Install</b><span class="mono">apm install webmaxru/web-ai-agent-skills/skills/webmcp</span></div><div><b>Spec &amp; Chrome docs</b><span>WebMCP draft spec · Chrome origin-trial documentation</span></div><div><b>This talk</b><span>Slides + Northbeam Coffee demo repo</span></div></div></div><div class="slidenum">26 / 27</div></section>
-<section class="slide" data-title="Q&amp;A checklist" data-notes="39:00–40:00+ · Close with checklist, invite Q&amp;A overflow. Last line: tools, not clicks." aria-label="Slide 27: Q&amp;A checklist"><div class="slide-inner"><div class="kicker">Q&amp;A</div><h2>Try it this week</h2><ul class="check"><li>Pick one read-only action on your site</li><li>Register it with the Chrome flat shape</li><li>Write a routing-grade description</li><li>Validate the round-trip in the inspector</li><li>Add consent before any destructive tool</li></ul><p class="takeaway huge-take">Tools, not clicks. <b>Questions?</b></p></div><div class="slidenum">27 / 27</div></section>
-</main>
-<button class="zone" id="zone-prev" aria-label="Previous slide"></button>
-<button class="zone" id="zone-next" aria-label="Next slide"></button>
-<div id="counter"></div>
-<div id="hint">← → / Space · N notes · O overview</div>
-<aside id="notes" aria-label="Speaker notes"><h4>SPEAKER NOTES</h4><p id="notes-text"></p></aside>
+<div id="stage-wrap"><main id="stage" aria-label="Slides">
+<section class="slide arch-big-statement" data-archetype="big-statement" data-notes="Open cold, no agenda. Promise: by minute 23 a plain coffee-shop page becomes agent-operable, live. No prior MCP knowledge needed. Bookend: this headline returns as the closing action.
+Timing: 0:00–1:00 (1 min)">
+<div class="kicker">Maxim Salnikov · 40 min · live demo</div><h2 class="headline" >Your website just became an <span class="accent-word">MCP server</span>.</h2><p class="body">Tools, not clicks — for frontend and full-stack developers.</p>
+<div class="folio">1</div>
+</section>
+<section class="slide arch-assertion-evidence" data-archetype="assertion-evidence" data-notes="Ask who has watched an agent drive their site. Reveal the three hacks one click each: screenshot, selector, DOM scrape. Your analytics already see this traffic. The question is not whether agents operate your site, but whether on your terms or theirs. Expansion joint: compress to one sentence if running long.
+Timing: 1:00–2:30 (1.5 min)">
+<div class="kicker">The reality</div><h2 class="headline" >Agents already operate your site — by guessing.</h2><div class="evidence"><style>
+.slide{padding-top:124px;font-size:20px}
+.slide::before{content:"● ● ●   document.modelContext";position:absolute;top:0;left:0;right:0;height:58px;
+ padding:17px 120px;border-bottom:1px solid #3A474F;font-family:var(--font-mono);font-size:19px;
+ letter-spacing:.12em;color:var(--muted)}
+.slide::after{content:"REGISTRY OPEN";position:absolute;top:17px;right:120px;
+ font-family:var(--font-mono);font-size:19px;letter-spacing:.18em;color:var(--accent)}
+.headline{max-width:44ch}
+.arch-big-statement .headline{font-size:150px;max-width:16ch}
+.arch-big-statement .body,.arch-closing .body{font-size:36px;margin-top:36px}
+.arch-closing .headline{font-size:104px}
+.arch-live-demo .headline{max-width:20ch}
+.arch-code-hero .code,.arch-code-morph .code{border:2px solid #3A474F;border-left:12px solid var(--accent)}
+.arch-comparison .col .big{font-family:var(--font-mono);font-size:38px;line-height:1.35;font-weight:400}
+.arch-comparison .col.before{border:2px solid #3A474F}
+.accent-field .numeral{color:var(--ink);opacity:.9}
+.accent-field .body{color:var(--ground);font-weight:600}
+.kicker::before{content:"▸ "}
+.diagram-steps .step h3{font-family:var(--font-mono);font-size:30px;letter-spacing:.06em;text-transform:uppercase}
+.arch-assertion-evidence .evidence svg{height:100%;width:auto;max-width:100%}
+.arch-assertion-evidence .evidence{margin-top:28px}
+.arch-comparison .col{display:flex;flex-direction:column;justify-content:center}
+.arch-comparison .col .big{font-size:44px}
+.arch-timeline .track{margin-top:130px}
+.arch-timeline .caption{margin-top:72px}
+.arch-stat-monument .stat{font-size:430px}
+.arch-stat-monument .headline{font-size:64px;max-width:24ch}
+.arch-live-demo .body{font-size:38px;margin-top:30px}
+.arch-live-demo .demo-cue{font-size:30px;padding:28px 40px}
+.arch-closing .resources{font-size:30px}
+.arch-appendix .body{font-size:34px;max-width:62ch;margin-top:36px}
+.arch-diagram-build .diagram svg{height:100%;width:auto;max-width:100%}
+</style><svg viewBox="0 0 1680 620" width="1680" height="620" role="img" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="190" width="330" height="240" fill="none" stroke="#F05A12" stroke-width="4"/><text x="165" y="285" font-family="Futura,'Trebuchet MS',sans-serif" font-size="54" font-weight="700" fill="#F05A12" text-anchor="middle" letter-spacing="0">AGENT</text><text x="165" y="345" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#9AA7AD" text-anchor="middle" letter-spacing="0">“flat white, €5”</text><rect x="620" y="40" width="1060" height="540" fill="#1C262D" stroke="#3A474F" stroke-width="3"/><line x1="620" y1="104" x2="1680" y2="104" stroke="#3A474F" stroke-width="2"/><circle cx="658" cy="72" r="11" fill="#F05A12"/><circle cx="700" cy="72" r="11" fill="#E8B33A"/><circle cx="742" cy="72" r="11" fill="#2EC4A6"/><rect x="790" y="54" width="850" height="38" fill="#11161A" stroke="#3A474F" stroke-width="2"/><text x="812" y="81" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#9AA7AD" text-anchor="start" letter-spacing="0">northbeam.coffee</text><text x="680" y="190" font-family="Futura,'Trebuchet MS',sans-serif" font-size="44" font-weight="700" fill="#F2EFE6" text-anchor="start" letter-spacing="0">Northbeam Coffee</text><rect x="680" y="230" width="700" height="76" fill="#11161A" stroke="#3A474F" stroke-width="2"/><text x="708" y="278" font-family="Futura,'Trebuchet MS',sans-serif" font-size="28" font-weight="700" fill="#F2EFE6" text-anchor="start" letter-spacing="0">Flat white</text><text x="1352" y="278" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#9AA7AD" text-anchor="end" letter-spacing="0">€4.50</text><rect x="680" y="326" width="700" height="76" fill="#11161A" stroke="#3A474F" stroke-width="2"/><text x="708" y="374" font-family="Futura,'Trebuchet MS',sans-serif" font-size="28" font-weight="700" fill="#F2EFE6" text-anchor="start" letter-spacing="0">Large latte</text><text x="1352" y="374" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#9AA7AD" text-anchor="end" letter-spacing="0">€5.20</text><rect x="680" y="422" width="700" height="76" fill="#11161A" stroke="#3A474F" stroke-width="2"/><text x="708" y="470" font-family="Futura,'Trebuchet MS',sans-serif" font-size="28" font-weight="700" fill="#F2EFE6" text-anchor="start" letter-spacing="0">Butter croissant</text><text x="1352" y="470" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#9AA7AD" text-anchor="end" letter-spacing="0">€3.80</text><rect x="1420" y="230" width="200" height="268" fill="#F05A12" stroke="#F05A12" stroke-width="0"/><text x="1520" y="375" font-family="Futura,'Trebuchet MS',sans-serif" font-size="36" font-weight="700" fill="#F2EFE6" text-anchor="middle" letter-spacing="0">Order</text><g data-fragment="1"><line x1="340" y1="240" x2="600" y2="180" stroke="#9AA7AD" stroke-width="5"/><path d="M600,180 l-26,-13 l0,26 z" fill="#9AA7AD"/><text x="372" y="196" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#9AA7AD" text-anchor="start" letter-spacing="0">screenshot</text><text x="560" y="150" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="36" font-weight="400" fill="#F05A12" text-anchor="start" letter-spacing="0">✕</text></g><g data-fragment="2"><line x1="340" y1="310" x2="600" y2="330" stroke="#9AA7AD" stroke-width="5"/><path d="M600,330 l-26,-13 l0,26 z" fill="#9AA7AD"/><text x="356" y="300" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#9AA7AD" text-anchor="start" letter-spacing="0">selector</text><text x="560" y="318" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="36" font-weight="400" fill="#F05A12" text-anchor="start" letter-spacing="0">✕</text></g><g data-fragment="3"><line x1="340" y1="380" x2="600" y2="470" stroke="#9AA7AD" stroke-width="5"/><path d="M600,470 l-26,-13 l0,26 z" fill="#9AA7AD"/><text x="356" y="478" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#9AA7AD" text-anchor="start" letter-spacing="0">DOM scrape</text><text x="560" y="500" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="36" font-weight="400" fill="#F05A12" text-anchor="start" letter-spacing="0">✕</text></g></svg></div><div class="caption">Intent inferred, never declared.</div>
+<div class="folio">2</div>
+</section>
+<section class="slide arch-ruled-index" data-archetype="ruled-index" data-notes="One beat per row. Stress unsafe: an agent cannot tell delete from save-draft by styling. The DOM describes how the page looks, not what it can do. Every visual change is an unannounced breaking API change.
+Timing: 2:30–4:00 (1.5 min)">
+<div class="kicker">The problem</div><h2 class="headline" >Reverse-engineering the DOM fails four ways.</h2><div class="rows"><div class="row" data-fragment="1"><div class="no">01</div><div class="row-title">Brittle</div><div class="meta">breaking change</div></div><div class="row" data-fragment="2"><div class="no">02</div><div class="row-title">Ambiguous</div><div class="meta">checkout or trap?</div></div><div class="row" data-fragment="3"><div class="no">03</div><div class="row-title">Expensive</div><div class="meta">pixels → guesses</div></div><div class="row" data-fragment="4"><div class="no">04</div><div class="row-title">Unsafe</div><div class="meta">read vs destroy</div></div></div>
+<div class="folio">3</div>
+</section>
+<section class="slide arch-big-statement invert" data-archetype="big-statement" data-notes="Land the phrase tools, not clicks — it returns all talk. Structured discovery beats guessing: the page declares intent, inputs and results. Progressive enhancement: humans keep the UI, agents get the contract. Never cut this slide.
+Timing: 4:00–5:00 (1 min)">
+<div class="kicker">The thesis</div><h2 class="headline" >Stop publishing pixels. Publish <span class="accent-word">tools</span>.</h2><p class="body">Named actions. Typed inputs. Your code stays in charge.</p>
+<div class="folio">4</div>
+</section>
+<section class="slide arch-section-divider" data-archetype="section-divider" data-notes="Divider as brain break. Recap: agents guess today. Preview: the page declares tools, the browser mediates, the agent calls. Eight minutes, then we do it live.
+Timing: 5:00–5:30 (0.5 min)">
+<div class="numeral">01</div><h2 class="headline" >The contract</h2><p class="body">What WebMCP is, in one handshake.</p>
+<div class="folio">5</div>
+</section>
+<section class="slide arch-diagram-build" data-archetype="diagram-build" data-notes="MCP-inspired tool model — name, description, schema, result — but page-hosted: tools live and die with the tab. Reveal registry chips one click each. Exposure model, pre-answering security: secure context (HTTPS or localhost), runs as the user in their session, user watches the UI update, you choose the exposed surface.
+Timing: 5:30–7:00 (1.5 min)">
+<div class="kicker">WebMCP in one handshake</div><h2 class="headline" >Page declares. Browser mediates. Agent calls.</h2><div class="diagram"><svg viewBox="0 0 1680 440" width="1680" height="440" role="img" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="130" width="300" height="190" fill="none" stroke="#F05A12" stroke-width="4"/><text x="150" y="215" font-family="Futura,'Trebuchet MS',sans-serif" font-size="46" font-weight="700" fill="#F05A12" text-anchor="middle" letter-spacing="0">AGENT</text><rect x="470" y="130" width="340" height="190" fill="#1C262D" stroke="#3A474F" stroke-width="3"/><text x="640" y="205" font-family="Futura,'Trebuchet MS',sans-serif" font-size="42" font-weight="700" fill="#F2EFE6" text-anchor="middle" letter-spacing="0">BROWSER</text><text x="640" y="262" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#2EC4A6" text-anchor="middle" letter-spacing="0">modelContext</text><rect x="980" y="20" width="700" height="400" fill="#1C262D" stroke="#3A474F" stroke-width="3"/><line x1="980" y1="84" x2="1680" y2="84" stroke="#3A474F" stroke-width="2"/><circle cx="1018" cy="52" r="11" fill="#F05A12"/><circle cx="1060" cy="52" r="11" fill="#E8B33A"/><circle cx="1102" cy="52" r="11" fill="#2EC4A6"/><rect x="1150" y="34" width="490" height="38" fill="#11161A" stroke="#3A474F" stroke-width="2"/><text x="1172" y="61" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#9AA7AD" text-anchor="start" letter-spacing="0">northbeam.coffee</text><text x="1020" y="150" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#2EC4A6" text-anchor="start" letter-spacing="4">REGISTRY</text><g data-fragment="1"><rect x="1020" y="175" width="620" height="72" fill="#11161A" stroke="#3A474F" stroke-width="2"/><circle cx="1054" cy="211" r="10" fill="#2EC4A6"/><text x="1082" y="221" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">search_menu</text><text x="1616" y="222" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#2EC4A6" text-anchor="end" letter-spacing="0">read-only</text></g><g data-fragment="2"><rect x="1020" y="262" width="620" height="72" fill="#11161A" stroke="#3A474F" stroke-width="2"/><circle cx="1054" cy="298" r="10" fill="#2EC4A6"/><text x="1082" y="308" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">add_to_order</text><text x="1616" y="309" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#F05A12" text-anchor="end" letter-spacing="0">write</text></g><g data-fragment="3"><rect x="1020" y="349" width="620" height="72" fill="#11161A" stroke="#3A474F" stroke-width="2"/><circle cx="1054" cy="385" r="10" fill="#2EC4A6"/><text x="1082" y="395" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">checkout ⟨form⟩</text><text x="1616" y="396" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#F05A12" text-anchor="end" letter-spacing="0">form</text></g><line x1="310" y1="200" x2="455" y2="200" stroke="#F05A12" stroke-width="5"/><path d="M455,200 l-26,-13 l0,26 z" fill="#F05A12"/><line x1="820" y1="200" x2="965" y2="200" stroke="#2EC4A6" stroke-width="5"/><path d="M965,200 l-26,-13 l0,26 z" fill="#2EC4A6"/><line x1="965" y1="300" x2="820" y2="300" stroke="#2EC4A6" stroke-width="4"/><path d="M820,300 l26,-13 l0,26 z" fill="#2EC4A6"/></svg></div><div class="diagram-steps"><div class="step" data-fragment="1"><h3>Declare</h3><p>Tools as data, in the page.</p></div><div class="step" data-fragment="2"><h3>Discover</h3><p>Agent reads names, schemas.</p></div><div class="step" data-fragment="3"><h3>Invoke</h3><p>Your execute runs in-page.</p></div></div>
+<div class="folio">6</div>
+</section>
+<section class="slide arch-stat-monument" data-archetype="stat-monument" data-notes="The number is the argument: no extra backend to deploy, authenticate or keep in sync with the page. Contrast with server-side MCP: that connects agents to services; WebMCP connects agents to the page the user is looking at. Status honesty lands next slide.
+Timing: 7:00–7:30 (0.5 min)">
+<div class="kicker">No backend</div><div class="stat">0</div><h2 class="headline" >extra servers to deploy, sync, or secure.</h2><div class="caption">Secure context · user&#39;s session · user watches.</div>
+<div class="folio">7</div>
+</section>
+<section class="slide arch-code-hero" data-archetype="code-hero" data-notes="Walk top to bottom, do not read every line: name, description (routing), inputSchema (typed inputs), annotations (readOnlyHint), execute (your code). Say explicitly: this flat shape is what runs today, origin trial, Chrome 156 baseline for this talk. Feature-detect before registering; the page must work everywhere.
+Timing: 7:30–9:30 (2 min)">
+<div class="kicker">Anatomy · runnable today</div><h2 class="headline" >A tool is one object with a contract.</h2><div class="code"><span class="line dim-line"><span style="color:#D1D7E0">document.modelContext.</span><span style="color:#DCBDFB">registerTool</span><span style="color:#D1D7E0">({</span></span>
+<span class="line dim-line"><span style="color:#D1D7E0">  name: </span><span style="color:#96D0FF">"search_menu"</span><span style="color:#D1D7E0">,</span></span>
+<span class="line hot-line"><span style="color:#D1D7E0">  description: </span><span style="color:#96D0FF">"Search the menu. Read-only."</span><span style="color:#D1D7E0">,</span></span>
+<span class="line dim-line"><span style="color:#D1D7E0">  inputSchema: { type: </span><span style="color:#96D0FF">"object"</span><span style="color:#D1D7E0">, properties: { query: { type: </span><span style="color:#96D0FF">"string"</span><span style="color:#D1D7E0"> } } },</span></span>
+<span class="line dim-line"><span style="color:#D1D7E0">  annotations: { readOnlyHint: </span><span style="color:#6CB6FF">true</span><span style="color:#D1D7E0"> },</span></span>
+<span class="line hot-line"><span style="color:#DCBDFB">  execute</span><span style="color:#D1D7E0">: </span><span style="color:#F47067">async</span><span style="color:#D1D7E0"> ({ </span><span style="color:#F69D50">query</span><span style="color:#D1D7E0"> }) </span><span style="color:#F47067">=></span><span style="color:#DCBDFB"> searchMenu</span><span style="color:#D1D7E0">(query),</span></span>
+<span class="line dim-line"><span style="color:#D1D7E0">});</span></span></div><div class="caption">Chrome flat shape — origin trial, Chrome 156 baseline.</div>
+<div class="folio">8</div>
+</section>
+<section class="slide arch-comparison" data-archetype="comparison" data-notes="Imperative for anything with logic, validation or state. Declarative when a form already collects the inputs: toolname and tooldescription attributes on the existing form. Same discovery surface for the agent. Northbeam uses both: three imperative tools plus the checkout form.
+Timing: 9:30–11:00 (1.5 min)">
+<div class="kicker">Two ways in</div><h2 class="headline" >Declare in code, or annotate the form you have.</h2><div class="cols"><div class="col before"><h3>Imperative · JavaScript</h3><div class="big">registerTool({ name, execute })</div><p class="body" style="margin-top:24px">Logic, state, dynamic tools.</p></div><div data-fragment="1" style="display:contents"><div class="col after"><h3>Declarative · HTML form</h3><div class="big">toolname=&quot;checkout&quot;</div><p class="body" style="margin-top:24px">A form you already have, annotated.</p></div></div></div>
+<div class="folio">9</div>
+</section>
+<section class="slide arch-diagram-build" data-archetype="diagram-build" data-notes="Trace the loop slowly — this is the mental model for the demo. No pixels, no selectors: discover, select, invoke, return. Land it: the demo is just this loop, live, on a coffee-shop page.
+Timing: 11:00–13:00 (2 min)">
+<div class="kicker">The round-trip</div><h2 class="headline" >One round-trip replaces the click path.</h2><div class="diagram"><svg viewBox="0 0 1680 400" width="1680" height="400" role="img" xmlns="http://www.w3.org/2000/svg"><text x="460" y="52" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#F05A12" text-anchor="middle" letter-spacing="4">AGENT</text><text x="1340" y="52" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#2EC4A6" text-anchor="middle" letter-spacing="4">PAGE</text><circle cx="240" cy="150" r="64" fill="#1C262D" stroke="#F05A12" stroke-width="4"/><text x="240" y="172" font-family="Futura,'Trebuchet MS',sans-serif" font-size="64" font-weight="700" fill="#F05A12" text-anchor="middle" letter-spacing="0">1</text><circle cx="680" cy="150" r="64" fill="#1C262D" stroke="#F05A12" stroke-width="4"/><text x="680" y="172" font-family="Futura,'Trebuchet MS',sans-serif" font-size="64" font-weight="700" fill="#F05A12" text-anchor="middle" letter-spacing="0">2</text><circle cx="1120" cy="150" r="64" fill="#1C262D" stroke="#2EC4A6" stroke-width="4"/><text x="1120" y="172" font-family="Futura,'Trebuchet MS',sans-serif" font-size="64" font-weight="700" fill="#2EC4A6" text-anchor="middle" letter-spacing="0">3</text><circle cx="1560" cy="150" r="64" fill="#1C262D" stroke="#2EC4A6" stroke-width="4"/><text x="1560" y="172" font-family="Futura,'Trebuchet MS',sans-serif" font-size="64" font-weight="700" fill="#2EC4A6" text-anchor="middle" letter-spacing="0">4</text><line x1="320" y1="150" x2="600" y2="150" stroke="#F05A12" stroke-width="5"/><path d="M600,150 l-26,-13 l0,26 z" fill="#F05A12"/><line x1="760" y1="150" x2="1040" y2="150" stroke="#F05A12" stroke-width="5"/><path d="M1040,150 l-26,-13 l0,26 z" fill="#F05A12"/><line x1="1200" y1="150" x2="1480" y2="150" stroke="#2EC4A6" stroke-width="5"/><path d="M1480,150 l-26,-13 l0,26 z" fill="#2EC4A6"/><line x1="1560" y1="230" x2="1560" y2="320" stroke="#2EC4A6" stroke-width="5"/><line x1="1560" y1="320" x2="240" y2="320" stroke="#2EC4A6" stroke-width="5"/><line x1="240" y1="320" x2="240" y2="238" stroke="#2EC4A6" stroke-width="5"/><path d="M240,224 l-13,26 l26,0 z" fill="#2EC4A6"/><text x="900" y="362" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#9AA7AD" text-anchor="middle" letter-spacing="0">structured state returns</text></svg></div><div class="diagram-steps"><div class="step" data-fragment="1"><h3>Discover</h3><p>Agent lists tools.</p></div><div class="step" data-fragment="2"><h3>Select</h3><p>Description matches goal.</p></div><div class="step" data-fragment="3"><h3>Invoke</h3><p>execute runs in-page.</p></div><div class="step" data-fragment="4"><h3>Return</h3><p>Structured state back.</p></div></div>
+<div class="folio">10</div>
+</section>
+<section class="slide arch-section-divider invert" data-archetype="section-divider" data-notes="Switch to the demo tab (served at localhost:8000, secure context). Tools: search_menu, add_to_order, cancel_order imperative, checkout declarative. Check the mode badge now: spec shape, Chrome shape, or mock registry — know which you are presenting before you start.
+Timing: 13:00–13:30 (0.5 min)">
+<div class="numeral">02</div><h2 class="headline" >Live: Northbeam Coffee</h2><p class="body">A plain page becomes agent-operable.</p>
+<div class="folio">11</div>
+</section>
+<section class="slide arch-live-demo" data-archetype="live-demo" data-notes="Demo step 1: show the plain page, add a flat white by clicking. An agent without WebMCP scrapes this DOM and guesses. Point at the mode badge; if mock mode, say so in one sentence now — mock registry, tools still callable from the simulate-agent panel — and never apologize again. Fallback: appendix slide.
+Timing: 13:30–14:30 (1 min)">
+<div class="kicker">Live · plain page first</div><h2 class="headline" >Northbeam Coffee, as a human sees it.</h2><p class="body">Menu. Cart. Checkout. Nothing agent-shaped — yet.</p><div class="demo-cue" data-fragment="1">▶ LIVE — demo tab · plain page</div><div class="caption">search_menu · add_to_order · cancel_order · checkout ⟨form⟩</div>
+<div class="folio">12</div>
+</section>
+<section class="slide arch-code-morph" data-archetype="code-morph" data-notes="Demo step 2: in app.js show search_menu and add_to_order (name, description, inputSchema, annotations, execute) and the registerAgentTool dual-shape helper: spec window.toolManager, then Chrome document.modelContext, then mock. Land: write the tool once, adapt the envelope. Feature-detect first; the page works everywhere. Scroll to the inspector: tools appear with schemas.
+Timing: 14:30–16:00 (1.5 min)">
+<div class="kicker">Live · register</div><h2 class="headline" >Same function. New <span class="accent-word">envelope</span>.</h2><div style="position:relative"><div style="position:relative"><div class="code"><span class="line"><span style="color:#D1D7E0">addButton.</span><span style="color:#DCBDFB">onclick</span><span style="color:#F47067"> =</span><span style="color:#D1D7E0"> () </span><span style="color:#F47067">=></span></span>
+<span class="line"><span style="color:#DCBDFB">  addToOrder</span><span style="color:#D1D7E0">({ itemId: </span><span style="color:#96D0FF">"latte"</span><span style="color:#D1D7E0">, qty: </span><span style="color:#6CB6FF">2</span><span style="color:#D1D7E0"> });</span></span>
+<span class="line"><span style="color:#DCBDFB">renderCart</span><span style="color:#D1D7E0">(order);</span></span></div></div><div data-fragment="1" style="position:absolute;inset:0"><div class="code"><span class="line"><span style="color:#D1D7E0">document.modelContext.</span><span style="color:#DCBDFB">registerTool</span><span style="color:#D1D7E0">({</span></span>
+<span class="line"><span style="color:#D1D7E0">  name: </span><span style="color:#96D0FF">"add_to_order"</span><span style="color:#D1D7E0">,</span></span>
+<span class="line"><span style="color:#D1D7E0">  description: </span><span style="color:#96D0FF">"Add a menu item by id…"</span><span style="color:#D1D7E0">,</span></span>
+<span class="line"><span style="color:#DCBDFB">  execute</span><span style="color:#D1D7E0">: </span><span style="color:#F47067">async</span><span style="color:#D1D7E0"> (</span><span style="color:#F69D50">input</span><span style="color:#D1D7E0">) </span><span style="color:#F47067">=></span><span style="color:#DCBDFB"> addToOrder</span><span style="color:#D1D7E0">(input),</span></span>
+<span class="line"><span style="color:#D1D7E0">});</span></span></div></div></div><div class="caption">execute calls the code the button already calls.</div>
+<div class="folio">13</div>
+</section>
+<section class="slide arch-live-demo" data-archetype="live-demo" data-notes="Demo step 3: simulate &#39;Find me a flat white under €5&#39; — search_menu round-trip in the log. Then &#39;Add two large lattes&#39;: cart updates before the result returns; point at the returned cart snapshot. Break it: &#39;unicorn frappuccino&#39; returns structured UNKNOWN_ITEM with known ids so the agent self-corrects; 99 espressos returns QUANTITY_OUT_OF_RANGE. Errors are data, never throws. Cut the second break if past 21:00 entering the peak.
+Timing: 16:00–18:00 (2 min)">
+<div class="kicker">Live · simulate-agent</div><h2 class="headline" >Loose schema. Strict code.</h2><p class="body">The schema guides the model. The callback enforces reality.</p><div class="demo-cue" data-fragment="1">▶ SIMULATE-AGENT — then break it</div><div class="caption">UNKNOWN_ITEM · QUANTITY_OUT_OF_RANGE — errors are data.</div>
+<div class="folio">14</div>
+</section>
+<section class="slide arch-assertion-evidence" data-archetype="assertion-evidence" data-notes="Demo step 4: refresh the inspector (Model Context Tool Inspector, built-in WebMCP panel, or the demo inspector), expand an inputSchema, read names and descriptions as the model. Lifecycle beat: click Tools registered to unregister — inspector empties, simulate-agent disables, plain page again; declarative checkout stays listed because it lives in markup. Re-register under a fresh AbortController: one signal owns the tool set.
+Timing: 18:00–19:30 (1.5 min)">
+<div class="kicker">Live · inspector</div><h2 class="headline" >See exactly what the agent sees.</h2><div class="evidence"><svg viewBox="0 0 1680 620" width="1680" height="620" role="img" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="20" width="980" height="580" fill="#1C262D" stroke="#3A474F" stroke-width="3"/><line x1="0" y1="84" x2="980" y2="84" stroke="#3A474F" stroke-width="2"/><circle cx="38" cy="52" r="11" fill="#F05A12"/><circle cx="80" cy="52" r="11" fill="#E8B33A"/><circle cx="122" cy="52" r="11" fill="#2EC4A6"/><rect x="170" y="34" width="770" height="38" fill="#11161A" stroke="#3A474F" stroke-width="2"/><text x="192" y="61" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#9AA7AD" text-anchor="start" letter-spacing="0">northbeam.coffee</text><text x="56" y="175" font-family="Futura,'Trebuchet MS',sans-serif" font-size="42" font-weight="700" fill="#F2EFE6" text-anchor="start" letter-spacing="0">Northbeam Coffee</text><rect x="56" y="215" width="560" height="76" fill="#11161A" stroke="#3A474F" stroke-width="2"/><text x="84" y="263" font-family="Futura,'Trebuchet MS',sans-serif" font-size="28" font-weight="700" fill="#F2EFE6" text-anchor="start" letter-spacing="0">Flat white</text><text x="588" y="263" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#9AA7AD" text-anchor="end" letter-spacing="0">€4.50</text><rect x="56" y="311" width="560" height="76" fill="#11161A" stroke="#3A474F" stroke-width="2"/><text x="84" y="359" font-family="Futura,'Trebuchet MS',sans-serif" font-size="28" font-weight="700" fill="#F2EFE6" text-anchor="start" letter-spacing="0">Large latte</text><text x="588" y="359" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#9AA7AD" text-anchor="end" letter-spacing="0">€5.20</text><rect x="56" y="407" width="560" height="76" fill="#11161A" stroke="#3A474F" stroke-width="2"/><text x="84" y="455" font-family="Futura,'Trebuchet MS',sans-serif" font-size="28" font-weight="700" fill="#F2EFE6" text-anchor="start" letter-spacing="0">Butter croissant</text><text x="588" y="455" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#9AA7AD" text-anchor="end" letter-spacing="0">€3.80</text><rect x="656" y="215" width="268" height="268" fill="#F05A12" stroke="#F05A12" stroke-width="0"/><text x="790" y="320" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#F2EFE6" text-anchor="middle" letter-spacing="4">CART</text><text x="790" y="385" font-family="Futura,'Trebuchet MS',sans-serif" font-size="30" font-weight="700" fill="#F2EFE6" text-anchor="middle" letter-spacing="0">2 × latte</text><text x="790" y="435" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="30" font-weight="400" fill="#F2EFE6" text-anchor="middle" letter-spacing="0">€10.40</text><rect x="1020" y="20" width="660" height="580" fill="#11161A" stroke="#2EC4A6" stroke-width="3"/><text x="1076" y="92" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#2EC4A6" text-anchor="start" letter-spacing="3">REGISTRY — INSPECTOR</text><rect x="1076" y="125" width="548" height="72" fill="#11161A" stroke="#3A474F" stroke-width="2"/><circle cx="1110" cy="161" r="10" fill="#2EC4A6"/><text x="1138" y="171" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">search_menu</text><text x="1600" y="172" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#2EC4A6" text-anchor="end" letter-spacing="0">read-only</text><rect x="1076" y="215" width="548" height="72" fill="#11161A" stroke="#3A474F" stroke-width="2"/><circle cx="1110" cy="251" r="10" fill="#2EC4A6"/><text x="1138" y="261" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">add_to_order</text><text x="1600" y="262" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#F05A12" text-anchor="end" letter-spacing="0">write</text><rect x="1076" y="305" width="548" height="72" fill="#11161A" stroke="#3A474F" stroke-width="2"/><circle cx="1110" cy="341" r="10" fill="#2EC4A6"/><text x="1138" y="351" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">cancel_order</text><text x="1600" y="352" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#F05A12" text-anchor="end" letter-spacing="0">consent</text><rect x="1076" y="395" width="548" height="72" fill="#11161A" stroke="#3A474F" stroke-width="2"/><circle cx="1110" cy="431" r="10" fill="#2EC4A6"/><text x="1138" y="441" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">checkout ⟨form⟩</text><text x="1600" y="442" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#F05A12" text-anchor="end" letter-spacing="0">form</text><rect x="1076" y="500" width="548" height="64" fill="#1C262D" stroke="#3A474F" stroke-width="2"/><text x="1100" y="541" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#9AA7AD" text-anchor="start" letter-spacing="0">&gt; simulate-agent …</text></svg></div>
+<div class="folio">15</div>
+</section>
+<section class="slide arch-live-demo" data-archetype="live-demo" data-notes="Demo peak — slow down. Full round-trip: search_menu, add_to_order, checkout form, watch UI and structured result agree. Finish with cancel_order: consequential action, confirmation required before anything is cancelled. This is the S.T.A.R. moment: the cart and the result say the same thing, and the destructive step stops for a human. Never cut this; cut earlier validation instead.
+Timing: 19:30–23:00 (3.5 min)">
+<div class="kicker">Live · the round-trip</div><h2 class="headline" >“Flat white, under €5 — then cancel it.”</h2><p class="body">Search, add, check out, cancel: UI and result agree.</p><div class="demo-cue" data-fragment="1">▶ FULL ROUND-TRIP — search → cancel</div><div class="caption">cancel_order asks a human first. Consent preview.</div>
+<div class="folio">16</div>
+</section>
+<section class="slide arch-section-divider" data-archetype="section-divider" data-notes="Back to slides. Recap the demo in one line: declared tools, typed calls, consent on cancel. Preview: five rules that decide whether agents route correctly.
+Timing: 23:00–23:30 (0.5 min)">
+<div class="numeral">03</div><h2 class="headline" >Authoring rules</h2><p class="body">What the demo just taught, as rules.</p>
+<div class="folio">17</div>
+</section>
+<section class="slide arch-comparison" data-archetype="comparison" data-notes="Ask the room which they would pick as the model. Good description: what it does, when to use it, what it returns, where its boundary is — written for a reader who cannot ask follow-ups. Bad descriptions cause misrouting and invented parameters. Fix descriptions before schemas.
+Timing: 23:30–25:00 (1.5 min)">
+<div class="kicker">Authoring · descriptions</div><h2 class="headline" >Descriptions are routing, not documentation.</h2><div class="cols"><div class="col before"><h3>Vague</h3><div class="big">“Handles orders.”</div><p class="body" style="margin-top:24px">Add? Cancel? Refund? The model guesses.</p></div><div data-fragment="1" style="display:contents"><div class="col after"><h3>Routing-grade</h3><div class="big">“Add a menu item by id. Search first for ids.”</div><p class="body" style="margin-top:24px">Action, object, prerequisite.</p></div></div></div>
+<div class="folio">18</div>
+</section>
+<section class="slide arch-ruled-index" data-archetype="ruled-index" data-notes="Enums where the set is closed. Accept what the user said; never make the model do your conversions. Required means truly required; defaults live in execute. Schemas stay plain serializable data — circular inputSchema objects break registration.
+Timing: 25:00–26:30 (1.5 min)">
+<div class="kicker">Authoring · schemas</div><h2 class="headline" >Schemas guide the model; code decides.</h2><div class="rows"><div class="row" data-fragment="1"><div class="no">01</div><div class="row-title">Enums, not essays</div><div class="meta">enum: S | M | L</div></div><div class="row" data-fragment="2"><div class="no">02</div><div class="row-title">Raw user values</div><div class="meta">normalize in code</div></div><div class="row" data-fragment="3"><div class="no">03</div><div class="row-title">Minimal required</div><div class="meta">defaults in execute</div></div><div class="row" data-fragment="4"><div class="no">04</div><div class="row-title">Plain data only</div><div class="meta">no circular schemas</div></div></div>
+<div class="folio">19</div>
+</section>
+<section class="slide arch-code-hero" data-archetype="code-hero" data-notes="Order matters: update the UI first, then return state the agent can trust — ids, totals, what is next. Errors are results too, with codes the agent can act on. Never return success you did not render.
+Timing: 26:30–27:30 (1 min)">
+<div class="kicker">Authoring · results</div><h2 class="headline" >“OK” is not a result.</h2><div class="code"><span class="line dim-line"><span style="color:#F69D50">execute</span><span style="color:#D1D7E0">: </span><span style="color:#F47067">async</span><span style="color:#D1D7E0"> (</span><span style="color:#F69D50">input</span><span style="color:#D1D7E0">) </span><span style="color:#F47067">=></span><span style="color:#D1D7E0"> {</span></span>
+<span class="line dim-line"><span style="color:#F47067">  const</span><span style="color:#6CB6FF"> order</span><span style="color:#F47067"> =</span><span style="color:#DCBDFB"> addToOrder</span><span style="color:#D1D7E0">(input);</span></span>
+<span class="line dim-line"><span style="color:#DCBDFB">  renderCart</span><span style="color:#D1D7E0">(order);          </span><span style="color:#9198A1">// human sees it</span></span>
+<span class="line hot-line"><span style="color:#F47067">  return</span><span style="color:#D1D7E0"> { orderId: order.id,</span></span>
+<span class="line hot-line"><span style="color:#D1D7E0">    items: order.items, total: order.total };</span></span>
+<span class="line dim-line"><span style="color:#D1D7E0">}</span></span></div><div class="caption">Update UI first. Return ids, totals, next state.</div>
+<div class="folio">20</div>
+</section>
+<section class="slide arch-comparison" data-archetype="comparison" data-notes="Annotations are hints: readOnlyHint marks tools safe to call freely; destructive or money-moving tools need a human yes in the page before they run. Hints help the agent behave; consent gates in execute make it safe regardless. You also choose not to expose a tool at all.
+Timing: 27:30–28:45 (1.25 min)">
+<div class="kicker">Safety · consent</div><h2 class="headline" >Hints steer the agent. Your code enforces consent.</h2><div class="cols"><div class="col before"><h3>Free to call</h3><div class="big">readOnlyHint: true</div><p class="body" style="margin-top:24px">search_menu — no state changes.</p></div><div data-fragment="1" style="display:contents"><div class="col after"><h3>Human says yes</h3><div class="big">cancel_order · checkout</div><p class="body" style="margin-top:24px">Money or destruction needs consent first.</p></div></div></div>
+<div class="folio">21</div>
+</section>
+<section class="slide arch-assertion-evidence" data-archetype="assertion-evidence" data-notes="SPA rule: tools mirror what is on screen — register on mount, controller.abort() on unmount. Pitfalls fast pass: duplicate names (guard or abort the old one), circular or bloated schemas, stale registrations, missing descriptions. Each maps to a rule already covered. Expansion joint: one line per pitfall if long.
+Timing: 28:45–30:00 (1.25 min)">
+<div class="kicker">Pitfalls · lifecycle</div><h2 class="headline" >Tools must die with the UI that owns them.</h2><div class="evidence"><svg viewBox="0 0 1680 600" width="1680" height="600" role="img" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="120" width="620" height="340" fill="none" stroke="#9AA7AD" stroke-width="3" stroke-dasharray="14 12"/><text x="370" y="255" font-family="Futura,'Trebuchet MS',sans-serif" font-size="40" font-weight="700" fill="#9AA7AD" text-anchor="middle" letter-spacing="0">component</text><text x="370" y="320" font-family="Futura,'Trebuchet MS',sans-serif" font-size="40" font-weight="700" fill="#9AA7AD" text-anchor="middle" letter-spacing="0">unmounted</text><text x="370" y="390" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#9AA7AD" text-anchor="middle" letter-spacing="0">route changed</text><rect x="980" y="120" width="640" height="340" fill="#11161A" stroke="#F05A12" stroke-width="4"/><text x="1300" y="195" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#F05A12" text-anchor="middle" letter-spacing="4">REGISTRY</text><rect x="1040" y="240" width="520" height="72" fill="#11161A" stroke="#3A474F" stroke-width="2"/><circle cx="1074" cy="276" r="10" fill="#2EC4A6"/><text x="1102" y="286" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">add_to_order</text><text x="1536" y="287" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#F05A12" text-anchor="end" letter-spacing="0">stale?</text><text x="1300" y="395" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#9AA7AD" text-anchor="middle" letter-spacing="0">still callable — dead state</text><line x1="690" y1="290" x2="965" y2="290" stroke="#F05A12" stroke-width="5"/><path d="M965,290 l-26,-13 l0,26 z" fill="#F05A12"/><g data-fragment="1"><line x1="1030" y1="540" x2="1570" y2="540" stroke="#2EC4A6" stroke-width="6"/><text x="1300" y="505" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#2EC4A6" text-anchor="middle" letter-spacing="0">controller.abort() — teardown</text></g></svg></div><div class="caption">AbortSignal teardown · no duplicates · plain-data schemas.</div>
+<div class="folio">22</div>
+</section>
+<section class="slide arch-section-divider" data-archetype="section-divider" data-notes="Divider. Honesty section: what runs today versus where the Dec 2026 spec draft is heading, and the hedge that keeps both cheap.
+Timing: 30:00–30:30 (0.5 min)">
+<div class="numeral">04</div><h2 class="headline" >Where it&#39;s going</h2><p class="body">Two shapes, one helper, no fork.</p>
+<div class="folio">23</div>
+</section>
+<section class="slide arch-code-morph" data-archetype="code-morph" data-notes="Accuracy spine, do not drift: runnable today is the Chrome flat shape, document.modelContext.registerTool with name, title, description, inputSchema, annotations, execute — origin trial, Chrome 156 baseline. Where it is going is the Dec 2026 spec shape: window.toolManager, naturalLanguageProperties, tool.execute(). Survival strategy: one dual-shape helper (registerAgentTool in the demo); tool definitions never fork, migration is one file. Do not write the spec shape expecting it to run today; do not hard-code the flat shape everywhere either.
+Timing: 30:30–32:30 (2 min)">
+<div class="kicker">Dual shape · honest labels</div><h2 class="headline" >Two shapes. One honest label each.</h2><div style="position:relative"><div style="position:relative"><div class="code"><span class="line"><span style="color:#9198A1">// TODAY — Chrome</span></span>
+<span class="line"><span style="color:#D1D7E0">document.modelContext.</span><span style="color:#DCBDFB">registerTool</span><span style="color:#D1D7E0">({</span></span>
+<span class="line"><span style="color:#D1D7E0">  name: </span><span style="color:#96D0FF">"search_menu"</span><span style="color:#D1D7E0">,</span></span>
+<span class="line"><span style="color:#D1D7E0">  description: </span><span style="color:#96D0FF">"Search the menu…"</span><span style="color:#D1D7E0">,</span></span>
+<span class="line"><span style="color:#D1D7E0">  inputSchema, execute,</span></span>
+<span class="line"><span style="color:#D1D7E0">});</span></span></div></div><div data-fragment="1" style="position:absolute;inset:0"><div class="code"><span class="line"><span style="color:#9198A1">// GOING — spec draft</span></span>
+<span class="line"><span style="color:#D1D7E0">window.toolManager.</span><span style="color:#DCBDFB">registerTool</span><span style="color:#D1D7E0">({</span></span>
+<span class="line"><span style="color:#D1D7E0">  name: </span><span style="color:#96D0FF">"search_menu"</span><span style="color:#D1D7E0">,</span></span>
+<span class="line"><span style="color:#D1D7E0">  naturalLanguageProperties: { description, inputSchema },</span></span>
+<span class="line"><span style="color:#D1D7E0">  execute, </span><span style="color:#9198A1">// tool.execute(args)</span></span>
+<span class="line"><span style="color:#D1D7E0">});</span></span></div></div></div><div class="caption">One helper adapts the envelope. Definitions don&#39;t fork.</div>
+<div class="folio">24</div>
+</section>
+<section class="slide arch-timeline" data-archetype="timeline" data-notes="Signals, not predictions: spec draft status, Chrome origin-trial to stable milestones, W3C Agentic Web WG charter. The hedge is already built: feature detection plus the dual-shape helper. Draft today means build behind a helper and expect change.
+Timing: 32:30–33:30 (1 min)">
+<div class="kicker">Signals</div><h2 class="headline" >Watch signals, not launch dates.</h2><div class="track"><div class="event" data-fragment="1"><div class="when">Chrome 156</div><h3>Runnable today</h3><p>Flat shape, origin trial.</p></div><div class="event" data-fragment="2"><div class="when">Dec 2026</div><h3>Spec draft</h3><p>toolManager shape.</p></div><div class="event" data-fragment="3"><div class="when">W3C</div><h3>Agentic Web WG</h3><p>Charter in the open.</p></div><div class="event" data-fragment="4"><div class="when">Next</div><h3>Stable?</h3><p>Signals, not dates.</p></div></div><div class="caption">Feature-detect today; the helper absorbs change.</div>
+<div class="folio">25</div>
+</section>
+<section class="slide arch-code-hero" data-archetype="code-hero" data-notes="Everything in the authoring section, packaged for your coding agent: scanner scripts/find-webmcp-targets.mjs, template assets/model-context-registry.template.ts, references. Also via the web-ai-skills plugin marketplace. Leave this slide up — people photograph install slides.
+Timing: 33:30–34:30 (1 min)">
+<div class="kicker">Accelerate · web-ai-agent-skills</div><h2 class="headline" >Let your coding agent write the first tool.</h2><div class="code"><span class="line"><span style="color:#9198A1"># APM</span></span>
+<span class="line"><span style="color:#F69D50">apm</span><span style="color:#96D0FF"> install</span><span style="color:#96D0FF"> webmaxru/web-ai-agent-skills/skills/webmcp</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9198A1"># skills CLI</span></span>
+<span class="line"><span style="color:#F69D50">npx</span><span style="color:#96D0FF"> skills</span><span style="color:#96D0FF"> add</span><span style="color:#96D0FF"> webmaxru/web-ai-agent-skills</span><span style="color:#6CB6FF"> --skill</span><span style="color:#96D0FF"> webmcp</span></span></div><div class="caption">github.com/webmaxru/web-ai-agent-skills · skills/webmcp</div>
+<div class="folio">26</div>
+</section>
+<section class="slide arch-ruled-index" data-archetype="ruled-index" data-notes="Start read-only: search before checkout, always. Earn trust, then add writes. Validate with paraphrased prompts (&#39;something oat-based, large&#39; should still land on search_menu) plus a teardown check. Frameworks: same registration tied to component lifecycle, register on mount, abort on unmount.
+Timing: 34:30–36:00 (1.5 min)">
+<div class="kicker">Workflow · first tool</div><h2 class="headline" >Scan, scaffold, adapt, validate — read-only first.</h2><div class="rows"><div class="row" data-fragment="1"><div class="no">01</div><div class="row-title">Scan</div><div class="meta">find-webmcp-targets</div></div><div class="row" data-fragment="2"><div class="no">02</div><div class="row-title">Scaffold</div><div class="meta">registry template</div></div><div class="row" data-fragment="3"><div class="no">03</div><div class="row-title">Adapt</div><div class="meta">your schema</div></div><div class="row" data-fragment="4"><div class="no">04</div><div class="row-title">Validate</div><div class="meta">inspector round-trip</div></div></div>
+<div class="folio">27</div>
+</section>
+<section class="slide arch-assertion-evidence" data-archetype="assertion-evidence" data-notes="One slide, no hard sell: Tools, Not Clicks v3.2.1, Third edition, December 2026, free at webmcp.salnikov.no, with a demos repo where every pattern in this talk runs. The dual-shape stage is covered as runnable Chrome flat shape plus spec direction.
+Timing: 36:00–37:30 (1.5 min)">
+<div class="kicker">The book</div><h2 class="headline" >Every pattern in this talk, runnable and free.</h2><div class="evidence"><svg viewBox="0 0 1680 620" width="1680" height="620" role="img" xmlns="http://www.w3.org/2000/svg"><rect x="240" y="20" width="500" height="580" fill="#F05A12" stroke="#F05A12" stroke-width="0"/><rect x="240" y="20" width="34" height="580" fill="#C2440D" stroke="#C2440D" stroke-width="0"/><text x="330" y="145" font-family="Futura,'Trebuchet MS',sans-serif" font-size="84" font-weight="700" fill="#F2EFE6" text-anchor="start" letter-spacing="0">TOOLS,</text><text x="330" y="240" font-family="Futura,'Trebuchet MS',sans-serif" font-size="84" font-weight="700" fill="#F2EFE6" text-anchor="start" letter-spacing="0">NOT</text><text x="330" y="335" font-family="Futura,'Trebuchet MS',sans-serif" font-size="84" font-weight="700" fill="#F2EFE6" text-anchor="start" letter-spacing="0">CLICKS</text><text x="330" y="405" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">Building agent-ready</text><text x="330" y="445" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">websites with WebMCP</text><text x="330" y="520" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">Maxim Salnikov</text><text x="330" y="562" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">v3.2.1 · Dec 2026</text><text x="860" y="150" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="400" fill="#2EC4A6" text-anchor="start" letter-spacing="4">INSIDE</text><rect x="860" y="185" width="620" height="72" fill="#11161A" stroke="#3A474F" stroke-width="2"/><circle cx="894" cy="221" r="10" fill="#2EC4A6"/><text x="922" y="231" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">dual-shape helper</text><text x="1456" y="232" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#2EC4A6" text-anchor="end" letter-spacing="0">today→spec</text><rect x="860" y="285" width="620" height="72" fill="#11161A" stroke="#3A474F" stroke-width="2"/><circle cx="894" cy="321" r="10" fill="#2EC4A6"/><text x="922" y="331" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">Northbeam demos</text><text x="1456" y="332" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#2EC4A6" text-anchor="end" letter-spacing="0">runnable</text><rect x="860" y="385" width="620" height="72" fill="#11161A" stroke="#3A474F" stroke-width="2"/><circle cx="894" cy="421" r="10" fill="#2EC4A6"/><text x="922" y="431" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">authoring rules</text><text x="1456" y="432" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="400" fill="#2EC4A6" text-anchor="end" letter-spacing="0">routing</text><text x="860" y="540" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="32" font-weight="400" fill="#F2EFE6" text-anchor="start" letter-spacing="0">free — webmcp.salnikov.no</text></svg></div>
+<div class="folio">28</div>
+</section>
+<section class="slide arch-closing" data-archetype="closing" data-notes="Bookend: your website became an MCP server; now declare its first tool. Checklist: pick one read-only action, register it with the Chrome flat shape, write a routing-grade description, validate the round-trip in the inspector, add consent before any destructive tool. Leave resources up through Q&amp;A, which overflows past 40:00 as scheduled. Q&amp;A seeds in speaker-notes.md.
+Timing: 37:30–40:00 (2.5 min + Q&amp;A overflow)">
+<div class="kicker">Start here</div><h2 class="headline" >Declare one <span class="accent-word">read-only</span> tool this week.</h2><p class="body">Search before checkout. Earn trust, then add writes.</p><div class="resources"><div>Book — Tools, Not Clicks v3.2.1 — <a href="https://webmcp.salnikov.no">webmcp.salnikov.no</a></div><div>Skill — web-ai-agent-skills — <a href="https://github.com/webmaxru/web-ai-agent-skills">github.com/webmaxru/web-ai-agent-skills</a></div><div>Spec draft — <a href="https://webmachinelearning.github.io/webmcp">webmachinelearning.github.io/webmcp</a></div><div>Chrome docs — <a href="https://developer.chrome.com/docs/ai/webmcp">developer.chrome.com/docs/ai/webmcp</a></div></div>
+<div class="folio">29</div>
+</section>
+<section class="slide arch-appendix" data-archetype="appendix" data-notes="Fallback plan: (1) no WebMCP in browser — mock registry banner, demo exactly as scripted via simulate-agent, one sentence, move on; (2) external inspector fails — built-in inspector, reload once maximum; (3) page will not load — open demo/index.html from disk, else narrate screenshots S1-S6 in order. Running over: cut second validation break, pitfalls detail, signals to two. Never cut the round-trip, dual-shape, install, resources.
+Timing: Appendix — Q&amp;A only">
+<div class="kicker">Appendix · fallback + sources</div><h2 class="headline" >If the demo dies, the story doesn&#39;t.</h2><p class="body">Mock registry first: same tools, same log, via simulate-agent. Then built-in inspector. Then screenshots S1–S6: plain page, registry, search result, cart agreement, UNKNOWN_ITEM error, cancel consent. Never debug live over 30 seconds.</p><div style="font-family:var(--font-mono);font-size:24px;line-height:1.9;color:var(--muted);margin-top:40px">Sources — spec: webmachinelearning.github.io/webmcp · Chrome: developer.chrome.com/docs/ai/webmcp<br>Book: webmcp.salnikov.no (v3.2.1) · Skill: github.com/webmaxru/web-ai-agent-skills (skills/webmcp)</div>
+<div class="folio">30</div>
+</section>
+</main></div>
+<div id="progress"></div><div id="counter"></div>
+<div id="notes" aria-label="Speaker notes"></div><div id="blackout"></div>
 <script>
-(function () {
-  "use strict";
-  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
-  var counter = document.getElementById("counter");
-  var progress = document.getElementById("progress");
-  var notes = document.getElementById("notes");
-  var notesText = document.getElementById("notes-text");
-  var current = 0;
-  function fromHash() {
-    var n = parseInt((location.hash || "").replace("#", ""), 10);
-    return isNaN(n) ? 0 : Math.min(Math.max(n - 1, 0), slides.length - 1);
+(function(){
+"use strict";
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var stage=document.getElementById("stage");
+var cur=0, frag=0;
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function frags(s){return [].slice.call(s.querySelectorAll("[data-fragment]")).sort(function(a,b){return (+a.dataset.fragment||0)-(+b.dataset.fragment||0)})}
+function fit(){
+  if(document.body.classList.contains("overview"))return;
+  var s=Math.min(innerWidth/1920,innerHeight/1080);
+  stage.style.transform="scale("+s+")";
+}
+addEventListener("resize",fit);
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle("active",i===cur)});
+  var f=frags(slides[cur]);
+  f.forEach(function(el,i){el.classList.toggle("shown",i<frag)});
+  document.getElementById("progress").style.width=((cur+1)/slides.length*100)+"%";
+  document.getElementById("counter").textContent=(cur+1)+" / "+slides.length;
+  document.getElementById("notes").textContent=slides[cur].dataset.notes||"";
+  history.replaceState(null,"","#/"+(cur+1));
+  if(window.__presenter&&!window.__presenter.closed){
+    window.__presenter.postMessage({type:"slide",index:cur,total:slides.length,
+      headline:(slides[cur].querySelector(".headline")||{}).textContent||"",
+      next:slides[cur+1]?((slides[cur+1].querySelector(".headline")||{}).textContent||""):"",
+      notes:slides[cur].dataset.notes||""},"*");
   }
-  function show(i, push) {
-    current = Math.min(Math.max(i, 0), slides.length - 1);
-    slides.forEach(function (s, j) { s.classList.toggle("active", j === current); });
-    counter.textContent = (current + 1) + " / " + slides.length + " — " + slides[current].dataset.title;
-    progress.style.width = ((current + 1) / slides.length * 100) + "%";
-    notesText.textContent = slides[current].dataset.notes;
-    document.title = (current + 1) + ". " + slides[current].dataset.title + " — WebMCP talk";
-    if (push !== false) history.replaceState(null, "", "#" + (current + 1));
+}
+function go(n,showAll){
+  var target=Math.max(0,Math.min(slides.length-1,n));
+  var apply=function(){cur=target;frag=showAll?frags(slides[cur]).length:0;render()};
+  if(!reduced&&document.startViewTransition&&target!==cur){document.startViewTransition(apply)}
+  else apply();
+}
+function next(){
+  var f=frags(slides[cur]);
+  if(frag<f.length){frag++;render()}else if(cur<slides.length-1)go(cur+1,false);
+}
+function prev(){
+  if(frag>0){frag--;render()}
+  else if(cur>0)go(cur-1,true);
+}
+addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();next()}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();prev()}
+  else if(e.key==="Home")go(0,false);
+  else if(e.key==="End")go(slides.length-1,true);
+  else if(e.key==="Escape"||e.key.toLowerCase()==="o"){document.body.classList.toggle("overview");fit()}
+  else if(e.key.toLowerCase()==="n")document.body.classList.toggle("notes-on");
+  else if(e.key.toLowerCase()==="b"){var b=document.getElementById("blackout");b.style.display=b.style.display==="block"?"none":"block"}
+  else if(e.key.toLowerCase()==="f"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(e.key.toLowerCase()==="s")openPresenter();
+});
+document.getElementById("stage-wrap").addEventListener("click",function(e){
+  if(document.body.classList.contains("overview")){
+    var s=e.target.closest(".slide");if(s){document.body.classList.remove("overview");fit();go(slides.indexOf(s),false)}return;
   }
-  function next() { show(current + 1); }
-  function prev() { show(current - 1); }
-  function toggleOverview(force) {
-    var on = typeof force === "boolean" ? force : !document.body.classList.contains("overview");
-    document.body.classList.toggle("overview", on);
-    if (on) slides[current].scrollIntoView({ block: "center" });
-  }
-  document.addEventListener("keydown", function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var k = e.key;
-    if (k === "ArrowRight" || k === " " || k === "PageDown") { e.preventDefault(); if (!document.body.classList.contains("overview")) next(); }
-    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); prev(); }
-    else if (k === "Home") show(0);
-    else if (k === "End") show(slides.length - 1);
-    else if (k === "n" || k === "N") notes.classList.toggle("open");
-    else if (k === "o" || k === "O") toggleOverview();
-    else if (k === "Escape") toggleOverview(false);
-  });
-  document.getElementById("zone-next").addEventListener("click", next);
-  document.getElementById("zone-prev").addEventListener("click", prev);
-  slides.forEach(function (s, j) {
-    s.addEventListener("click", function () {
-      if (document.body.classList.contains("overview")) { toggleOverview(false); show(j); }
-    });
-  });
-  var touchX = null;
-  document.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
-  document.addEventListener("touchend", function (e) {
-    if (touchX === null) return;
-    var dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 60) { if (dx < 0) next(); else prev(); }
-    touchX = null;
-  }, { passive: true });
-  window.addEventListener("hashchange", function () { show(fromHash(), false); });
-  show(fromHash(), false);
+  (e.clientX<innerWidth*0.25?prev:next)();
+});
+var tx=null;
+addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+addEventListener("touchend",function(e){
+  if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;
+  if(Math.abs(dx)>48)(dx<0?next:prev)();
+},{passive:true});
+var wheelLock=0;
+addEventListener("wheel",function(e){
+  var now=Date.now();if(now-wheelLock<650||Math.abs(e.deltaY)<24)return;wheelLock=now;
+  (e.deltaY>0?next:prev)();
+},{passive:true});
+function openPresenter(){
+  var w=window.open("","presenter","width=900,height=700");
+  if(!w)return;window.__presenter=w;
+  w.document.write("<!doctype html><title>Presenter</title><body style='font-family:system-ui;background:#141210;color:#F2EDE3;padding:32px'>"+
+    "<div id='meta' style='opacity:.6'></div><h1 id='h' style='font-size:34px;line-height:1.2'></h1>"+
+    "<pre id='n' style='white-space:pre-wrap;font-size:19px;line-height:1.6'></pre>"+
+    "<div style='opacity:.6;margin-top:24px'>Next: <span id='next'></span> · Elapsed <span id='t'>0:00</span></div>"+
+    "<script>var t0=Date.now();setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);document.getElementById('t').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500);"+
+    "addEventListener('message',function(e){var d=e.data;if(d.type!=='slide')return;"+
+    "document.getElementById('meta').textContent='Slide '+(d.index+1)+' / '+d.total;"+
+    "document.getElementById('h').textContent=d.headline;document.getElementById('n').textContent=d.notes;"+
+    "document.getElementById('next').textContent=d.next})<\/script>");
+  w.document.close();render();
+}
+/* QA / deep-link hooks */
+window.__deck={go:go,showAll:function(i){go(i,true)},count:slides.length,
+  fragCount:function(i){return frags(slides[i]).length}};
+var m=location.hash.match(/^#\/(\d+)/);
+cur=m?Math.max(0,Math.min(slides.length-1,+m[1]-1)):0;
+frag=0;fit();render();
+if(new URLSearchParams(location.search).has("print"))document.body.classList.add("print");
 })();
 </script>
-</body></html>
+</body>
+</html>

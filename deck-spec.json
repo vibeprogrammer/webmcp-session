@@ -1,0 +1,490 @@
+{
+  "meta": {
+    "title": "Your Website Just Became an MCP Server",
+    "author": "Maxim Salnikov",
+    "event": "40-minute talk · frontend and full-stack developers · live demo",
+    "durationMin": 40,
+    "arc": "Duarte sparkline (What Is: agents guess ⇄ What Could Be: declared tools) inside SCR; demo as proof",
+    "bigIdea": "Agents already operate your site by guessing; declaring tools turns that guessing game into a contract you control — and it runs in Chrome today.",
+    "starMoment": "Slide 16: full Northbeam round-trip — search, add, checkout, then cancel_order stops for human consent while cart and result agree."
+  },
+  "artDirection": {
+    "metaphor": "Registry in the chrome: the deck itself sits inside browser chrome (top strip: document.modelContext · REGISTRY OPEN), and every diagram is a browser window with a tool-registry drawer. Agent = signal orange outside the glass; registered tools = teal status lamps in the drawer; the handshake (discover/invoke/result) is drawn, never listed.",
+    "direction": "browser-chrome / switchboard — flat fields, hard rules, mono registry labels, condensed grotesque display; punctuation slides flip to off-white or signal-orange fields",
+    "paletteRationale": "Chrome charcoal ground (#11161A) and warm off-white ink from browser UI at night; one accent, signal orange (#F05A12, the live/record/agent colour), supporting teal (#2EC4A6) reserved strictly for registered/OK state. No gradients, no glass, no purple — colour encodes agent vs registry.",
+    "typeRationale": "Avenir Next Condensed / Futura display (poster grotesque, tight tracking) + Avenir Next body + SF Mono registry labels and code. Deliberately not the editorial-serif/cream pairing of the toolkit example deck.",
+    "motif": "Browser-chrome strip on every slide; registry drawer with status-lamp tool chips (search_menu / add_to_order / cancel_order / checkout) recurring in diagrams, inspector and book slides; folio as registry counter.",
+    "never": [
+      "bullet walls",
+      "purple/indigo gradients",
+      "glassmorphism or neon glow",
+      "three equal icon cards",
+      "emoji icons",
+      "centered-everything",
+      "stock photos",
+      "agenda read aloud",
+      "fabricated stats or quotes"
+    ],
+    "divergence": "Versus v1 talk deck (bullet walls) and toolkit example (cream/terracotta editorial serif): dark chrome ground, condensed grotesque, orange/teal state colours, diagram-first archetypes.",
+    "motion": "Fragments reveal diagram components and registry chips in narration order; code morphs carry before/after; reduced-motion respected by engine."
+  },
+  "tokens": {
+    "ground": "#11161A",
+    "ink": "#F2EFE6",
+    "accent": "#F05A12",
+    "accent2": "#2EC4A6",
+    "muted": "#9AA7AD",
+    "field": "#1C262D",
+    "codeGround": "#0A0F12",
+    "codeInk": "#E8F0EC",
+    "codeTheme": "github-dark-dimmed",
+    "fontDisplay": "\"Avenir Next Condensed\",\"Futura\",\"Trebuchet MS\",sans-serif",
+    "fontBody": "\"Avenir Next\",Avenir,\"Segoe UI\",system-ui,sans-serif",
+    "fontMono": "\"SF Mono\",ui-monospace,\"Cascadia Mono\",Consolas,\"Liberation Mono\",monospace",
+    "pptxFontDisplay": "Trebuchet MS",
+    "pptxFontBody": "Calibri",
+    "pptxFontMono": "Consolas",
+    "radius": "0px",
+    "rule": "3px"
+  },
+  "slides": [
+    {
+      "archetype": "big-statement",
+      "kicker": "Maxim Salnikov · 40 min · live demo",
+      "headline": "Your website just became an *MCP server*.",
+      "body": "Tools, not clicks — for frontend and full-stack developers.",
+      "timing": "0:00–1:00 (1 min)",
+      "notes": "Open cold, no agenda. Promise: by minute 23 a plain coffee-shop page becomes agent-operable, live. No prior MCP knowledge needed. Bookend: this headline returns as the closing action."
+    },
+    {
+      "archetype": "assertion-evidence",
+      "kicker": "The reality",
+      "headline": "Agents already operate your site — by guessing.",
+      "evidenceHtml": "<style>\n.slide{padding-top:124px;font-size:20px}\n.slide::before{content:\"● ● ●   document.modelContext\";position:absolute;top:0;left:0;right:0;height:58px;\n padding:17px 120px;border-bottom:1px solid #3A474F;font-family:var(--font-mono);font-size:19px;\n letter-spacing:.12em;color:var(--muted)}\n.slide::after{content:\"REGISTRY OPEN\";position:absolute;top:17px;right:120px;\n font-family:var(--font-mono);font-size:19px;letter-spacing:.18em;color:var(--accent)}\n.headline{max-width:44ch}\n.arch-big-statement .headline{font-size:150px;max-width:16ch}\n.arch-big-statement .body,.arch-closing .body{font-size:36px;margin-top:36px}\n.arch-closing .headline{font-size:104px}\n.arch-live-demo .headline{max-width:20ch}\n.arch-code-hero .code,.arch-code-morph .code{border:2px solid #3A474F;border-left:12px solid var(--accent)}\n.arch-comparison .col .big{font-family:var(--font-mono);font-size:38px;line-height:1.35;font-weight:400}\n.arch-comparison .col.before{border:2px solid #3A474F}\n.accent-field .numeral{color:var(--ink);opacity:.9}\n.accent-field .body{color:var(--ground);font-weight:600}\n.kicker::before{content:\"▸ \"}\n.diagram-steps .step h3{font-family:var(--font-mono);font-size:30px;letter-spacing:.06em;text-transform:uppercase}\n.arch-assertion-evidence .evidence svg{height:100%;width:auto;max-width:100%}\n.arch-assertion-evidence .evidence{margin-top:28px}\n.arch-comparison .col{display:flex;flex-direction:column;justify-content:center}\n.arch-comparison .col .big{font-size:44px}\n.arch-timeline .track{margin-top:130px}\n.arch-timeline .caption{margin-top:72px}\n.arch-stat-monument .stat{font-size:430px}\n.arch-stat-monument .headline{font-size:64px;max-width:24ch}\n.arch-live-demo .body{font-size:38px;margin-top:30px}\n.arch-live-demo .demo-cue{font-size:30px;padding:28px 40px}\n.arch-closing .resources{font-size:30px}\n.arch-appendix .body{font-size:34px;max-width:62ch;margin-top:36px}\n.arch-diagram-build .diagram svg{height:100%;width:auto;max-width:100%}\n</style><svg viewBox=\"0 0 1680 620\" width=\"1680\" height=\"620\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"190\" width=\"330\" height=\"240\" fill=\"none\" stroke=\"#F05A12\" stroke-width=\"4\"/><text x=\"165\" y=\"285\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"54\" font-weight=\"700\" fill=\"#F05A12\" text-anchor=\"middle\" letter-spacing=\"0\">AGENT</text><text x=\"165\" y=\"345\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"middle\" letter-spacing=\"0\">“flat white, €5”</text><rect x=\"620\" y=\"40\" width=\"1060\" height=\"540\" fill=\"#1C262D\" stroke=\"#3A474F\" stroke-width=\"3\"/><line x1=\"620\" y1=\"104\" x2=\"1680\" y2=\"104\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"658\" cy=\"72\" r=\"11\" fill=\"#F05A12\"/><circle cx=\"700\" cy=\"72\" r=\"11\" fill=\"#E8B33A\"/><circle cx=\"742\" cy=\"72\" r=\"11\" fill=\"#2EC4A6\"/><rect x=\"790\" y=\"54\" width=\"850\" height=\"38\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><text x=\"812\" y=\"81\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"start\" letter-spacing=\"0\">northbeam.coffee</text><text x=\"680\" y=\"190\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"44\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">Northbeam Coffee</text><rect x=\"680\" y=\"230\" width=\"700\" height=\"76\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><text x=\"708\" y=\"278\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">Flat white</text><text x=\"1352\" y=\"278\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"end\" letter-spacing=\"0\">€4.50</text><rect x=\"680\" y=\"326\" width=\"700\" height=\"76\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><text x=\"708\" y=\"374\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">Large latte</text><text x=\"1352\" y=\"374\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"end\" letter-spacing=\"0\">€5.20</text><rect x=\"680\" y=\"422\" width=\"700\" height=\"76\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><text x=\"708\" y=\"470\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">Butter croissant</text><text x=\"1352\" y=\"470\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"end\" letter-spacing=\"0\">€3.80</text><rect x=\"1420\" y=\"230\" width=\"200\" height=\"268\" fill=\"#F05A12\" stroke=\"#F05A12\" stroke-width=\"0\"/><text x=\"1520\" y=\"375\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"36\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"middle\" letter-spacing=\"0\">Order</text><g data-fragment=\"1\"><line x1=\"340\" y1=\"240\" x2=\"600\" y2=\"180\" stroke=\"#9AA7AD\" stroke-width=\"5\"/><path d=\"M600,180 l-26,-13 l0,26 z\" fill=\"#9AA7AD\"/><text x=\"372\" y=\"196\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"start\" letter-spacing=\"0\">screenshot</text><text x=\"560\" y=\"150\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"36\" font-weight=\"400\" fill=\"#F05A12\" text-anchor=\"start\" letter-spacing=\"0\">✕</text></g><g data-fragment=\"2\"><line x1=\"340\" y1=\"310\" x2=\"600\" y2=\"330\" stroke=\"#9AA7AD\" stroke-width=\"5\"/><path d=\"M600,330 l-26,-13 l0,26 z\" fill=\"#9AA7AD\"/><text x=\"356\" y=\"300\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"start\" letter-spacing=\"0\">selector</text><text x=\"560\" y=\"318\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"36\" font-weight=\"400\" fill=\"#F05A12\" text-anchor=\"start\" letter-spacing=\"0\">✕</text></g><g data-fragment=\"3\"><line x1=\"340\" y1=\"380\" x2=\"600\" y2=\"470\" stroke=\"#9AA7AD\" stroke-width=\"5\"/><path d=\"M600,470 l-26,-13 l0,26 z\" fill=\"#9AA7AD\"/><text x=\"356\" y=\"478\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"start\" letter-spacing=\"0\">DOM scrape</text><text x=\"560\" y=\"500\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"36\" font-weight=\"400\" fill=\"#F05A12\" text-anchor=\"start\" letter-spacing=\"0\">✕</text></g></svg>",
+      "body": "Scraping, selectors and screenshots: intent inferred from pixels and markup, never declared.",
+      "caption": "Intent inferred, never declared.",
+      "timing": "1:00–2:30 (1.5 min)",
+      "notes": "Ask who has watched an agent drive their site. Reveal the three hacks one click each: screenshot, selector, DOM scrape. Your analytics already see this traffic. The question is not whether agents operate your site, but whether on your terms or theirs. Expansion joint: compress to one sentence if running long."
+    },
+    {
+      "archetype": "ruled-index",
+      "kicker": "The problem",
+      "headline": "Reverse-engineering the DOM fails four ways.",
+      "items": [
+        {
+          "title": "Brittle",
+          "meta": "breaking change"
+        },
+        {
+          "title": "Ambiguous",
+          "meta": "checkout or trap?"
+        },
+        {
+          "title": "Expensive",
+          "meta": "pixels → guesses"
+        },
+        {
+          "title": "Unsafe",
+          "meta": "read vs destroy"
+        }
+      ],
+      "timing": "2:30–4:00 (1.5 min)",
+      "notes": "One beat per row. Stress unsafe: an agent cannot tell delete from save-draft by styling. The DOM describes how the page looks, not what it can do. Every visual change is an unannounced breaking API change."
+    },
+    {
+      "archetype": "big-statement",
+      "invert": true,
+      "kicker": "The thesis",
+      "headline": "Stop publishing pixels. Publish *tools*.",
+      "body": "Named actions. Typed inputs. Your code stays in charge.",
+      "timing": "4:00–5:00 (1 min)",
+      "notes": "Land the phrase tools, not clicks — it returns all talk. Structured discovery beats guessing: the page declares intent, inputs and results. Progressive enhancement: humans keep the UI, agents get the contract. Never cut this slide."
+    },
+    {
+      "archetype": "section-divider",
+      "numeral": "01",
+      "headline": "The contract",
+      "body": "What WebMCP is, in one handshake.",
+      "timing": "5:00–5:30 (0.5 min)",
+      "notes": "Divider as brain break. Recap: agents guess today. Preview: the page declares tools, the browser mediates, the agent calls. Eight minutes, then we do it live."
+    },
+    {
+      "archetype": "diagram-build",
+      "kicker": "WebMCP in one handshake",
+      "headline": "Page declares. Browser mediates. Agent calls.",
+      "diagramSvg": "<svg viewBox=\"0 0 1680 440\" width=\"1680\" height=\"440\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"130\" width=\"300\" height=\"190\" fill=\"none\" stroke=\"#F05A12\" stroke-width=\"4\"/><text x=\"150\" y=\"215\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"46\" font-weight=\"700\" fill=\"#F05A12\" text-anchor=\"middle\" letter-spacing=\"0\">AGENT</text><rect x=\"470\" y=\"130\" width=\"340\" height=\"190\" fill=\"#1C262D\" stroke=\"#3A474F\" stroke-width=\"3\"/><text x=\"640\" y=\"205\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"middle\" letter-spacing=\"0\">BROWSER</text><text x=\"640\" y=\"262\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#2EC4A6\" text-anchor=\"middle\" letter-spacing=\"0\">modelContext</text><rect x=\"980\" y=\"20\" width=\"700\" height=\"400\" fill=\"#1C262D\" stroke=\"#3A474F\" stroke-width=\"3\"/><line x1=\"980\" y1=\"84\" x2=\"1680\" y2=\"84\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"1018\" cy=\"52\" r=\"11\" fill=\"#F05A12\"/><circle cx=\"1060\" cy=\"52\" r=\"11\" fill=\"#E8B33A\"/><circle cx=\"1102\" cy=\"52\" r=\"11\" fill=\"#2EC4A6\"/><rect x=\"1150\" y=\"34\" width=\"490\" height=\"38\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><text x=\"1172\" y=\"61\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"start\" letter-spacing=\"0\">northbeam.coffee</text><text x=\"1020\" y=\"150\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#2EC4A6\" text-anchor=\"start\" letter-spacing=\"4\">REGISTRY</text><g data-fragment=\"1\"><rect x=\"1020\" y=\"175\" width=\"620\" height=\"72\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"1054\" cy=\"211\" r=\"10\" fill=\"#2EC4A6\"/><text x=\"1082\" y=\"221\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">search_menu</text><text x=\"1616\" y=\"222\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#2EC4A6\" text-anchor=\"end\" letter-spacing=\"0\">read-only</text></g><g data-fragment=\"2\"><rect x=\"1020\" y=\"262\" width=\"620\" height=\"72\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"1054\" cy=\"298\" r=\"10\" fill=\"#2EC4A6\"/><text x=\"1082\" y=\"308\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">add_to_order</text><text x=\"1616\" y=\"309\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#F05A12\" text-anchor=\"end\" letter-spacing=\"0\">write</text></g><g data-fragment=\"3\"><rect x=\"1020\" y=\"349\" width=\"620\" height=\"72\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"1054\" cy=\"385\" r=\"10\" fill=\"#2EC4A6\"/><text x=\"1082\" y=\"395\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">checkout ⟨form⟩</text><text x=\"1616\" y=\"396\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#F05A12\" text-anchor=\"end\" letter-spacing=\"0\">form</text></g><line x1=\"310\" y1=\"200\" x2=\"455\" y2=\"200\" stroke=\"#F05A12\" stroke-width=\"5\"/><path d=\"M455,200 l-26,-13 l0,26 z\" fill=\"#F05A12\"/><line x1=\"820\" y1=\"200\" x2=\"965\" y2=\"200\" stroke=\"#2EC4A6\" stroke-width=\"5\"/><path d=\"M965,200 l-26,-13 l0,26 z\" fill=\"#2EC4A6\"/><line x1=\"965\" y1=\"300\" x2=\"820\" y2=\"300\" stroke=\"#2EC4A6\" stroke-width=\"4\"/><path d=\"M820,300 l26,-13 l0,26 z\" fill=\"#2EC4A6\"/></svg>",
+      "steps": [
+        {
+          "title": "Declare",
+          "text": "Tools as data, in the page."
+        },
+        {
+          "title": "Discover",
+          "text": "Agent reads names, schemas."
+        },
+        {
+          "title": "Invoke",
+          "text": "Your execute runs in-page."
+        }
+      ],
+      "timing": "5:30–7:00 (1.5 min)",
+      "notes": "MCP-inspired tool model — name, description, schema, result — but page-hosted: tools live and die with the tab. Reveal registry chips one click each. Exposure model, pre-answering security: secure context (HTTPS or localhost), runs as the user in their session, user watches the UI update, you choose the exposed surface."
+    },
+    {
+      "archetype": "stat-monument",
+      "kicker": "No backend",
+      "stat": "0",
+      "headline": "extra servers to deploy, sync, or secure.",
+      "caption": "Secure context · user's session · user watches.",
+      "timing": "7:00–7:30 (0.5 min)",
+      "notes": "The number is the argument: no extra backend to deploy, authenticate or keep in sync with the page. Contrast with server-side MCP: that connects agents to services; WebMCP connects agents to the page the user is looking at. Status honesty lands next slide."
+    },
+    {
+      "archetype": "code-hero",
+      "kicker": "Anatomy · runnable today",
+      "lang": "ts",
+      "headline": "A tool is one object with a contract.",
+      "code": "document.modelContext.registerTool({\n  name: \"search_menu\",\n  description: \"Search the menu. Read-only.\",\n  inputSchema: { type: \"object\", properties: { query: { type: \"string\" } } },\n  annotations: { readOnlyHint: true },\n  execute: async ({ query }) => searchMenu(query),\n});",
+      "highlightLines": [
+        3,
+        6
+      ],
+      "caption": "Chrome flat shape — origin trial, Chrome 156 baseline.",
+      "timing": "7:30–9:30 (2 min)",
+      "notes": "Walk top to bottom, do not read every line: name, description (routing), inputSchema (typed inputs), annotations (readOnlyHint), execute (your code). Say explicitly: this flat shape is what runs today, origin trial, Chrome 156 baseline for this talk. Feature-detect before registering; the page must work everywhere."
+    },
+    {
+      "archetype": "comparison",
+      "kicker": "Two ways in",
+      "headline": "Declare in code, or annotate the form you have.",
+      "before": {
+        "label": "Imperative · JavaScript",
+        "text": "registerTool({ name, execute })",
+        "detail": "Logic, state, dynamic tools."
+      },
+      "after": {
+        "label": "Declarative · HTML form",
+        "text": "toolname=\"checkout\"",
+        "detail": "A form you already have, annotated."
+      },
+      "timing": "9:30–11:00 (1.5 min)",
+      "notes": "Imperative for anything with logic, validation or state. Declarative when a form already collects the inputs: toolname and tooldescription attributes on the existing form. Same discovery surface for the agent. Northbeam uses both: three imperative tools plus the checkout form."
+    },
+    {
+      "archetype": "diagram-build",
+      "kicker": "The round-trip",
+      "headline": "One round-trip replaces the click path.",
+      "diagramSvg": "<svg viewBox=\"0 0 1680 400\" width=\"1680\" height=\"400\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"460\" y=\"52\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#F05A12\" text-anchor=\"middle\" letter-spacing=\"4\">AGENT</text><text x=\"1340\" y=\"52\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#2EC4A6\" text-anchor=\"middle\" letter-spacing=\"4\">PAGE</text><circle cx=\"240\" cy=\"150\" r=\"64\" fill=\"#1C262D\" stroke=\"#F05A12\" stroke-width=\"4\"/><text x=\"240\" y=\"172\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"64\" font-weight=\"700\" fill=\"#F05A12\" text-anchor=\"middle\" letter-spacing=\"0\">1</text><circle cx=\"680\" cy=\"150\" r=\"64\" fill=\"#1C262D\" stroke=\"#F05A12\" stroke-width=\"4\"/><text x=\"680\" y=\"172\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"64\" font-weight=\"700\" fill=\"#F05A12\" text-anchor=\"middle\" letter-spacing=\"0\">2</text><circle cx=\"1120\" cy=\"150\" r=\"64\" fill=\"#1C262D\" stroke=\"#2EC4A6\" stroke-width=\"4\"/><text x=\"1120\" y=\"172\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"64\" font-weight=\"700\" fill=\"#2EC4A6\" text-anchor=\"middle\" letter-spacing=\"0\">3</text><circle cx=\"1560\" cy=\"150\" r=\"64\" fill=\"#1C262D\" stroke=\"#2EC4A6\" stroke-width=\"4\"/><text x=\"1560\" y=\"172\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"64\" font-weight=\"700\" fill=\"#2EC4A6\" text-anchor=\"middle\" letter-spacing=\"0\">4</text><line x1=\"320\" y1=\"150\" x2=\"600\" y2=\"150\" stroke=\"#F05A12\" stroke-width=\"5\"/><path d=\"M600,150 l-26,-13 l0,26 z\" fill=\"#F05A12\"/><line x1=\"760\" y1=\"150\" x2=\"1040\" y2=\"150\" stroke=\"#F05A12\" stroke-width=\"5\"/><path d=\"M1040,150 l-26,-13 l0,26 z\" fill=\"#F05A12\"/><line x1=\"1200\" y1=\"150\" x2=\"1480\" y2=\"150\" stroke=\"#2EC4A6\" stroke-width=\"5\"/><path d=\"M1480,150 l-26,-13 l0,26 z\" fill=\"#2EC4A6\"/><line x1=\"1560\" y1=\"230\" x2=\"1560\" y2=\"320\" stroke=\"#2EC4A6\" stroke-width=\"5\"/><line x1=\"1560\" y1=\"320\" x2=\"240\" y2=\"320\" stroke=\"#2EC4A6\" stroke-width=\"5\"/><line x1=\"240\" y1=\"320\" x2=\"240\" y2=\"238\" stroke=\"#2EC4A6\" stroke-width=\"5\"/><path d=\"M240,224 l-13,26 l26,0 z\" fill=\"#2EC4A6\"/><text x=\"900\" y=\"362\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"middle\" letter-spacing=\"0\">structured state returns</text></svg>",
+      "steps": [
+        {
+          "title": "Discover",
+          "text": "Agent lists tools."
+        },
+        {
+          "title": "Select",
+          "text": "Description matches goal."
+        },
+        {
+          "title": "Invoke",
+          "text": "execute runs in-page."
+        },
+        {
+          "title": "Return",
+          "text": "Structured state back."
+        }
+      ],
+      "timing": "11:00–13:00 (2 min)",
+      "notes": "Trace the loop slowly — this is the mental model for the demo. No pixels, no selectors: discover, select, invoke, return. Land it: the demo is just this loop, live, on a coffee-shop page."
+    },
+    {
+      "archetype": "section-divider",
+      "invert": true,
+      "numeral": "02",
+      "headline": "Live: Northbeam Coffee",
+      "body": "A plain page becomes agent-operable.",
+      "timing": "13:00–13:30 (0.5 min)",
+      "notes": "Switch to the demo tab (served at localhost:8000, secure context). Tools: search_menu, add_to_order, cancel_order imperative, checkout declarative. Check the mode badge now: spec shape, Chrome shape, or mock registry — know which you are presenting before you start."
+    },
+    {
+      "archetype": "live-demo",
+      "kicker": "Live · plain page first",
+      "headline": "Northbeam Coffee, as a human sees it.",
+      "body": "Menu. Cart. Checkout. Nothing agent-shaped — yet.",
+      "demoCue": "▶ LIVE — demo tab · plain page",
+      "caption": "search_menu · add_to_order · cancel_order · checkout ⟨form⟩",
+      "timing": "13:30–14:30 (1 min)",
+      "notes": "Demo step 1: show the plain page, add a flat white by clicking. An agent without WebMCP scrapes this DOM and guesses. Point at the mode badge; if mock mode, say so in one sentence now — mock registry, tools still callable from the simulate-agent panel — and never apologize again. Fallback: appendix slide."
+    },
+    {
+      "archetype": "code-morph",
+      "kicker": "Live · register",
+      "lang": "ts",
+      "headline": "Same function. New *envelope*.",
+      "codeStates": [
+        {
+          "code": "addButton.onclick = () =>\n  addToOrder({ itemId: \"latte\", qty: 2 });\nrenderCart(order);"
+        },
+        {
+          "code": "document.modelContext.registerTool({\n  name: \"add_to_order\",\n  description: \"Add a menu item by id…\",\n  execute: async (input) => addToOrder(input),\n});"
+        }
+      ],
+      "caption": "execute calls the code the button already calls.",
+      "timing": "14:30–16:00 (1.5 min)",
+      "notes": "Demo step 2: in app.js show search_menu and add_to_order (name, description, inputSchema, annotations, execute) and the registerAgentTool dual-shape helper: spec window.toolManager, then Chrome document.modelContext, then mock. Land: write the tool once, adapt the envelope. Feature-detect first; the page works everywhere. Scroll to the inspector: tools appear with schemas."
+    },
+    {
+      "archetype": "live-demo",
+      "kicker": "Live · simulate-agent",
+      "headline": "Loose schema. Strict code.",
+      "body": "The schema guides the model. The callback enforces reality.",
+      "demoCue": "▶ SIMULATE-AGENT — then break it",
+      "caption": "UNKNOWN_ITEM · QUANTITY_OUT_OF_RANGE — errors are data.",
+      "timing": "16:00–18:00 (2 min)",
+      "notes": "Demo step 3: simulate 'Find me a flat white under €5' — search_menu round-trip in the log. Then 'Add two large lattes': cart updates before the result returns; point at the returned cart snapshot. Break it: 'unicorn frappuccino' returns structured UNKNOWN_ITEM with known ids so the agent self-corrects; 99 espressos returns QUANTITY_OUT_OF_RANGE. Errors are data, never throws. Cut the second break if past 21:00 entering the peak."
+    },
+    {
+      "archetype": "assertion-evidence",
+      "kicker": "Live · inspector",
+      "headline": "See exactly what the agent sees.",
+      "evidenceHtml": "<svg viewBox=\"0 0 1680 620\" width=\"1680\" height=\"620\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"20\" width=\"980\" height=\"580\" fill=\"#1C262D\" stroke=\"#3A474F\" stroke-width=\"3\"/><line x1=\"0\" y1=\"84\" x2=\"980\" y2=\"84\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"38\" cy=\"52\" r=\"11\" fill=\"#F05A12\"/><circle cx=\"80\" cy=\"52\" r=\"11\" fill=\"#E8B33A\"/><circle cx=\"122\" cy=\"52\" r=\"11\" fill=\"#2EC4A6\"/><rect x=\"170\" y=\"34\" width=\"770\" height=\"38\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><text x=\"192\" y=\"61\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"start\" letter-spacing=\"0\">northbeam.coffee</text><text x=\"56\" y=\"175\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"42\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">Northbeam Coffee</text><rect x=\"56\" y=\"215\" width=\"560\" height=\"76\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><text x=\"84\" y=\"263\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">Flat white</text><text x=\"588\" y=\"263\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"end\" letter-spacing=\"0\">€4.50</text><rect x=\"56\" y=\"311\" width=\"560\" height=\"76\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><text x=\"84\" y=\"359\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">Large latte</text><text x=\"588\" y=\"359\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"end\" letter-spacing=\"0\">€5.20</text><rect x=\"56\" y=\"407\" width=\"560\" height=\"76\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><text x=\"84\" y=\"455\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">Butter croissant</text><text x=\"588\" y=\"455\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"end\" letter-spacing=\"0\">€3.80</text><rect x=\"656\" y=\"215\" width=\"268\" height=\"268\" fill=\"#F05A12\" stroke=\"#F05A12\" stroke-width=\"0\"/><text x=\"790\" y=\"320\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"middle\" letter-spacing=\"4\">CART</text><text x=\"790\" y=\"385\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"middle\" letter-spacing=\"0\">2 × latte</text><text x=\"790\" y=\"435\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"30\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"middle\" letter-spacing=\"0\">€10.40</text><rect x=\"1020\" y=\"20\" width=\"660\" height=\"580\" fill=\"#11161A\" stroke=\"#2EC4A6\" stroke-width=\"3\"/><text x=\"1076\" y=\"92\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#2EC4A6\" text-anchor=\"start\" letter-spacing=\"3\">REGISTRY — INSPECTOR</text><rect x=\"1076\" y=\"125\" width=\"548\" height=\"72\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"1110\" cy=\"161\" r=\"10\" fill=\"#2EC4A6\"/><text x=\"1138\" y=\"171\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">search_menu</text><text x=\"1600\" y=\"172\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#2EC4A6\" text-anchor=\"end\" letter-spacing=\"0\">read-only</text><rect x=\"1076\" y=\"215\" width=\"548\" height=\"72\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"1110\" cy=\"251\" r=\"10\" fill=\"#2EC4A6\"/><text x=\"1138\" y=\"261\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">add_to_order</text><text x=\"1600\" y=\"262\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#F05A12\" text-anchor=\"end\" letter-spacing=\"0\">write</text><rect x=\"1076\" y=\"305\" width=\"548\" height=\"72\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"1110\" cy=\"341\" r=\"10\" fill=\"#2EC4A6\"/><text x=\"1138\" y=\"351\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">cancel_order</text><text x=\"1600\" y=\"352\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#F05A12\" text-anchor=\"end\" letter-spacing=\"0\">consent</text><rect x=\"1076\" y=\"395\" width=\"548\" height=\"72\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"1110\" cy=\"431\" r=\"10\" fill=\"#2EC4A6\"/><text x=\"1138\" y=\"441\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">checkout ⟨form⟩</text><text x=\"1600\" y=\"442\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#F05A12\" text-anchor=\"end\" letter-spacing=\"0\">form</text><rect x=\"1076\" y=\"500\" width=\"548\" height=\"64\" fill=\"#1C262D\" stroke=\"#3A474F\" stroke-width=\"2\"/><text x=\"1100\" y=\"541\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"start\" letter-spacing=\"0\">&gt; simulate-agent …</text></svg>",
+      "body": "Inspector and simulate-agent panel: every tool, its schema, its result — names and descriptions read as the model reads them.",
+      "timing": "18:00–19:30 (1.5 min)",
+      "notes": "Demo step 4: refresh the inspector (Model Context Tool Inspector, built-in WebMCP panel, or the demo inspector), expand an inputSchema, read names and descriptions as the model. Lifecycle beat: click Tools registered to unregister — inspector empties, simulate-agent disables, plain page again; declarative checkout stays listed because it lives in markup. Re-register under a fresh AbortController: one signal owns the tool set."
+    },
+    {
+      "archetype": "live-demo",
+      "kicker": "Live · the round-trip",
+      "headline": "“Flat white, under €5 — then cancel it.”",
+      "body": "Search, add, check out, cancel: UI and result agree.",
+      "demoCue": "▶ FULL ROUND-TRIP — search → cancel",
+      "caption": "cancel_order asks a human first. Consent preview.",
+      "timing": "19:30–23:00 (3.5 min)",
+      "notes": "Demo peak — slow down. Full round-trip: search_menu, add_to_order, checkout form, watch UI and structured result agree. Finish with cancel_order: consequential action, confirmation required before anything is cancelled. This is the S.T.A.R. moment: the cart and the result say the same thing, and the destructive step stops for a human. Never cut this; cut earlier validation instead."
+    },
+    {
+      "archetype": "section-divider",
+      "numeral": "03",
+      "headline": "Authoring rules",
+      "body": "What the demo just taught, as rules.",
+      "timing": "23:00–23:30 (0.5 min)",
+      "notes": "Back to slides. Recap the demo in one line: declared tools, typed calls, consent on cancel. Preview: five rules that decide whether agents route correctly."
+    },
+    {
+      "archetype": "comparison",
+      "kicker": "Authoring · descriptions",
+      "headline": "Descriptions are routing, not documentation.",
+      "before": {
+        "label": "Vague",
+        "text": "“Handles orders.”",
+        "detail": "Add? Cancel? Refund? The model guesses."
+      },
+      "after": {
+        "label": "Routing-grade",
+        "text": "“Add a menu item by id. Search first for ids.”",
+        "detail": "Action, object, prerequisite."
+      },
+      "timing": "23:30–25:00 (1.5 min)",
+      "notes": "Ask the room which they would pick as the model. Good description: what it does, when to use it, what it returns, where its boundary is — written for a reader who cannot ask follow-ups. Bad descriptions cause misrouting and invented parameters. Fix descriptions before schemas."
+    },
+    {
+      "archetype": "ruled-index",
+      "kicker": "Authoring · schemas",
+      "headline": "Schemas guide the model; code decides.",
+      "items": [
+        {
+          "title": "Enums, not essays",
+          "meta": "enum: S | M | L"
+        },
+        {
+          "title": "Raw user values",
+          "meta": "normalize in code"
+        },
+        {
+          "title": "Minimal required",
+          "meta": "defaults in execute"
+        },
+        {
+          "title": "Plain data only",
+          "meta": "no circular schemas"
+        }
+      ],
+      "timing": "25:00–26:30 (1.5 min)",
+      "notes": "Enums where the set is closed. Accept what the user said; never make the model do your conversions. Required means truly required; defaults live in execute. Schemas stay plain serializable data — circular inputSchema objects break registration."
+    },
+    {
+      "archetype": "code-hero",
+      "kicker": "Authoring · results",
+      "lang": "ts",
+      "headline": "“OK” is not a result.",
+      "code": "execute: async (input) => {\n  const order = addToOrder(input);\n  renderCart(order);          // human sees it\n  return { orderId: order.id,\n    items: order.items, total: order.total };\n}",
+      "highlightLines": [
+        4,
+        5
+      ],
+      "caption": "Update UI first. Return ids, totals, next state.",
+      "timing": "26:30–27:30 (1 min)",
+      "notes": "Order matters: update the UI first, then return state the agent can trust — ids, totals, what is next. Errors are results too, with codes the agent can act on. Never return success you did not render."
+    },
+    {
+      "archetype": "comparison",
+      "kicker": "Safety · consent",
+      "headline": "Hints steer the agent. Your code enforces consent.",
+      "before": {
+        "label": "Free to call",
+        "text": "readOnlyHint: true",
+        "detail": "search_menu — no state changes."
+      },
+      "after": {
+        "label": "Human says yes",
+        "text": "cancel_order · checkout",
+        "detail": "Money or destruction needs consent first."
+      },
+      "timing": "27:30–28:45 (1.25 min)",
+      "notes": "Annotations are hints: readOnlyHint marks tools safe to call freely; destructive or money-moving tools need a human yes in the page before they run. Hints help the agent behave; consent gates in execute make it safe regardless. You also choose not to expose a tool at all."
+    },
+    {
+      "archetype": "assertion-evidence",
+      "kicker": "Pitfalls · lifecycle",
+      "headline": "Tools must die with the UI that owns them.",
+      "evidenceHtml": "<svg viewBox=\"0 0 1680 600\" width=\"1680\" height=\"600\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"60\" y=\"120\" width=\"620\" height=\"340\" fill=\"none\" stroke=\"#9AA7AD\" stroke-width=\"3\" stroke-dasharray=\"14 12\"/><text x=\"370\" y=\"255\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"40\" font-weight=\"700\" fill=\"#9AA7AD\" text-anchor=\"middle\" letter-spacing=\"0\">component</text><text x=\"370\" y=\"320\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"40\" font-weight=\"700\" fill=\"#9AA7AD\" text-anchor=\"middle\" letter-spacing=\"0\">unmounted</text><text x=\"370\" y=\"390\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"middle\" letter-spacing=\"0\">route changed</text><rect x=\"980\" y=\"120\" width=\"640\" height=\"340\" fill=\"#11161A\" stroke=\"#F05A12\" stroke-width=\"4\"/><text x=\"1300\" y=\"195\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#F05A12\" text-anchor=\"middle\" letter-spacing=\"4\">REGISTRY</text><rect x=\"1040\" y=\"240\" width=\"520\" height=\"72\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"1074\" cy=\"276\" r=\"10\" fill=\"#2EC4A6\"/><text x=\"1102\" y=\"286\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">add_to_order</text><text x=\"1536\" y=\"287\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#F05A12\" text-anchor=\"end\" letter-spacing=\"0\">stale?</text><text x=\"1300\" y=\"395\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#9AA7AD\" text-anchor=\"middle\" letter-spacing=\"0\">still callable — dead state</text><line x1=\"690\" y1=\"290\" x2=\"965\" y2=\"290\" stroke=\"#F05A12\" stroke-width=\"5\"/><path d=\"M965,290 l-26,-13 l0,26 z\" fill=\"#F05A12\"/><g data-fragment=\"1\"><line x1=\"1030\" y1=\"540\" x2=\"1570\" y2=\"540\" stroke=\"#2EC4A6\" stroke-width=\"6\"/><text x=\"1300\" y=\"505\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#2EC4A6\" text-anchor=\"middle\" letter-spacing=\"0\">controller.abort() — teardown</text></g></svg>",
+      "body": "Stale registrations point at dead state. One AbortController owns the tool set; abort on unmount, every time.",
+      "caption": "AbortSignal teardown · no duplicates · plain-data schemas.",
+      "timing": "28:45–30:00 (1.25 min)",
+      "notes": "SPA rule: tools mirror what is on screen — register on mount, controller.abort() on unmount. Pitfalls fast pass: duplicate names (guard or abort the old one), circular or bloated schemas, stale registrations, missing descriptions. Each maps to a rule already covered. Expansion joint: one line per pitfall if long."
+    },
+    {
+      "archetype": "section-divider",
+      "numeral": "04",
+      "headline": "Where it's going",
+      "body": "Two shapes, one helper, no fork.",
+      "timing": "30:00–30:30 (0.5 min)",
+      "notes": "Divider. Honesty section: what runs today versus where the Dec 2026 spec draft is heading, and the hedge that keeps both cheap."
+    },
+    {
+      "archetype": "code-morph",
+      "kicker": "Dual shape · honest labels",
+      "lang": "ts",
+      "headline": "Two shapes. One honest label each.",
+      "codeStates": [
+        {
+          "code": "// TODAY — Chrome\ndocument.modelContext.registerTool({\n  name: \"search_menu\",\n  description: \"Search the menu…\",\n  inputSchema, execute,\n});"
+        },
+        {
+          "code": "// GOING — spec draft\nwindow.toolManager.registerTool({\n  name: \"search_menu\",\n  naturalLanguageProperties: { description, inputSchema },\n  execute, // tool.execute(args)\n});"
+        }
+      ],
+      "caption": "One helper adapts the envelope. Definitions don't fork.",
+      "timing": "30:30–32:30 (2 min)",
+      "notes": "Accuracy spine, do not drift: runnable today is the Chrome flat shape, document.modelContext.registerTool with name, title, description, inputSchema, annotations, execute — origin trial, Chrome 156 baseline. Where it is going is the Dec 2026 spec shape: window.toolManager, naturalLanguageProperties, tool.execute(). Survival strategy: one dual-shape helper (registerAgentTool in the demo); tool definitions never fork, migration is one file. Do not write the spec shape expecting it to run today; do not hard-code the flat shape everywhere either."
+    },
+    {
+      "archetype": "timeline",
+      "kicker": "Signals",
+      "headline": "Watch signals, not launch dates.",
+      "events": [
+        {
+          "when": "Chrome 156",
+          "title": "Runnable today",
+          "text": "Flat shape, origin trial."
+        },
+        {
+          "when": "Dec 2026",
+          "title": "Spec draft",
+          "text": "toolManager shape."
+        },
+        {
+          "when": "W3C",
+          "title": "Agentic Web WG",
+          "text": "Charter in the open."
+        },
+        {
+          "when": "Next",
+          "title": "Stable?",
+          "text": "Signals, not dates."
+        }
+      ],
+      "caption": "Feature-detect today; the helper absorbs change.",
+      "timing": "32:30–33:30 (1 min)",
+      "notes": "Signals, not predictions: spec draft status, Chrome origin-trial to stable milestones, W3C Agentic Web WG charter. The hedge is already built: feature detection plus the dual-shape helper. Draft today means build behind a helper and expect change."
+    },
+    {
+      "archetype": "code-hero",
+      "kicker": "Accelerate · web-ai-agent-skills",
+      "lang": "bash",
+      "headline": "Let your coding agent write the first tool.",
+      "code": "# APM\napm install webmaxru/web-ai-agent-skills/skills/webmcp\n\n# skills CLI\nnpx skills add webmaxru/web-ai-agent-skills --skill webmcp",
+      "caption": "github.com/webmaxru/web-ai-agent-skills · skills/webmcp",
+      "timing": "33:30–34:30 (1 min)",
+      "notes": "Everything in the authoring section, packaged for your coding agent: scanner scripts/find-webmcp-targets.mjs, template assets/model-context-registry.template.ts, references. Also via the web-ai-skills plugin marketplace. Leave this slide up — people photograph install slides."
+    },
+    {
+      "archetype": "ruled-index",
+      "kicker": "Workflow · first tool",
+      "headline": "Scan, scaffold, adapt, validate — read-only first.",
+      "items": [
+        {
+          "title": "Scan",
+          "meta": "find-webmcp-targets"
+        },
+        {
+          "title": "Scaffold",
+          "meta": "registry template"
+        },
+        {
+          "title": "Adapt",
+          "meta": "your schema"
+        },
+        {
+          "title": "Validate",
+          "meta": "inspector round-trip"
+        }
+      ],
+      "timing": "34:30–36:00 (1.5 min)",
+      "notes": "Start read-only: search before checkout, always. Earn trust, then add writes. Validate with paraphrased prompts ('something oat-based, large' should still land on search_menu) plus a teardown check. Frameworks: same registration tied to component lifecycle, register on mount, abort on unmount."
+    },
+    {
+      "archetype": "assertion-evidence",
+      "kicker": "The book",
+      "headline": "Every pattern in this talk, runnable and free.",
+      "evidenceHtml": "<svg viewBox=\"0 0 1680 620\" width=\"1680\" height=\"620\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"240\" y=\"20\" width=\"500\" height=\"580\" fill=\"#F05A12\" stroke=\"#F05A12\" stroke-width=\"0\"/><rect x=\"240\" y=\"20\" width=\"34\" height=\"580\" fill=\"#C2440D\" stroke=\"#C2440D\" stroke-width=\"0\"/><text x=\"330\" y=\"145\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"84\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">TOOLS,</text><text x=\"330\" y=\"240\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"84\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">NOT</text><text x=\"330\" y=\"335\" font-family=\"Futura,'Trebuchet MS',sans-serif\" font-size=\"84\" font-weight=\"700\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">CLICKS</text><text x=\"330\" y=\"405\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">Building agent-ready</text><text x=\"330\" y=\"445\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">websites with WebMCP</text><text x=\"330\" y=\"520\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">Maxim Salnikov</text><text x=\"330\" y=\"562\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">v3.2.1 · Dec 2026</text><text x=\"860\" y=\"150\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"26\" font-weight=\"400\" fill=\"#2EC4A6\" text-anchor=\"start\" letter-spacing=\"4\">INSIDE</text><rect x=\"860\" y=\"185\" width=\"620\" height=\"72\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"894\" cy=\"221\" r=\"10\" fill=\"#2EC4A6\"/><text x=\"922\" y=\"231\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">dual-shape helper</text><text x=\"1456\" y=\"232\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#2EC4A6\" text-anchor=\"end\" letter-spacing=\"0\">today→spec</text><rect x=\"860\" y=\"285\" width=\"620\" height=\"72\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"894\" cy=\"321\" r=\"10\" fill=\"#2EC4A6\"/><text x=\"922\" y=\"331\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">Northbeam demos</text><text x=\"1456\" y=\"332\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#2EC4A6\" text-anchor=\"end\" letter-spacing=\"0\">runnable</text><rect x=\"860\" y=\"385\" width=\"620\" height=\"72\" fill=\"#11161A\" stroke=\"#3A474F\" stroke-width=\"2\"/><circle cx=\"894\" cy=\"421\" r=\"10\" fill=\"#2EC4A6\"/><text x=\"922\" y=\"431\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"28\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">authoring rules</text><text x=\"1456\" y=\"432\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"24\" font-weight=\"400\" fill=\"#2EC4A6\" text-anchor=\"end\" letter-spacing=\"0\">routing</text><text x=\"860\" y=\"540\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" font-size=\"32\" font-weight=\"400\" fill=\"#F2EFE6\" text-anchor=\"start\" letter-spacing=\"0\">free — webmcp.salnikov.no</text></svg>",
+      "body": "Tools, Not Clicks v3.2.1, Third edition, December 2026 — free at webmcp.salnikov.no, demos repo included.",
+      "timing": "36:00–37:30 (1.5 min)",
+      "notes": "One slide, no hard sell: Tools, Not Clicks v3.2.1, Third edition, December 2026, free at webmcp.salnikov.no, with a demos repo where every pattern in this talk runs. The dual-shape stage is covered as runnable Chrome flat shape plus spec direction."
+    },
+    {
+      "archetype": "closing",
+      "kicker": "Start here",
+      "headline": "Declare one *read-only* tool this week.",
+      "body": "Search before checkout. Earn trust, then add writes.",
+      "resources": [
+        {
+          "label": "Book — Tools, Not Clicks v3.2.1",
+          "url": "https://webmcp.salnikov.no"
+        },
+        {
+          "label": "Skill — web-ai-agent-skills",
+          "url": "https://github.com/webmaxru/web-ai-agent-skills"
+        },
+        {
+          "label": "Spec draft",
+          "url": "https://webmachinelearning.github.io/webmcp"
+        },
+        {
+          "label": "Chrome docs",
+          "url": "https://developer.chrome.com/docs/ai/webmcp"
+        }
+      ],
+      "timing": "37:30–40:00 (2.5 min + Q&A overflow)",
+      "notes": "Bookend: your website became an MCP server; now declare its first tool. Checklist: pick one read-only action, register it with the Chrome flat shape, write a routing-grade description, validate the round-trip in the inspector, add consent before any destructive tool. Leave resources up through Q&A, which overflows past 40:00 as scheduled. Q&A seeds in speaker-notes.md."
+    },
+    {
+      "archetype": "appendix",
+      "kicker": "Appendix · fallback + sources",
+      "headline": "If the demo dies, the story doesn't.",
+      "body": "Mock registry first: same tools, same log, via simulate-agent. Then built-in inspector. Then screenshots S1–S6: plain page, registry, search result, cart agreement, UNKNOWN_ITEM error, cancel consent. Never debug live over 30 seconds.",
+      "evidenceHtml": "<div style=\"font-family:var(--font-mono);font-size:24px;line-height:1.9;color:var(--muted);margin-top:40px\">Sources — spec: webmachinelearning.github.io/webmcp · Chrome: developer.chrome.com/docs/ai/webmcp<br>Book: webmcp.salnikov.no (v3.2.1) · Skill: github.com/webmaxru/web-ai-agent-skills (skills/webmcp)</div>",
+      "timing": "Appendix — Q&A only",
+      "notes": "Fallback plan: (1) no WebMCP in browser — mock registry banner, demo exactly as scripted via simulate-agent, one sentence, move on; (2) external inspector fails — built-in inspector, reload once maximum; (3) page will not load — open demo/index.html from disk, else narrate screenshots S1-S6 in order. Running over: cut second validation break, pitfalls detail, signals to two. Never cut the round-trip, dual-shape, install, resources."
+    }
+  ]
+}
